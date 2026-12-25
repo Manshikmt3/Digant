@@ -2,12 +2,13 @@
 
 import React, { useEffect, useMemo, useRef, useState, Suspense } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Html, OrbitControls, Stars, useTexture } from "@react-three/drei";
+import { Html, OrbitControls, useTexture } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import * as THREE from "three";
 import { gstime, propagate, twoline2satrec } from "../lib/satellite";
 import type { RiskLevel, Tle } from "../lib/types";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import SpaceEnvironment from "./SpaceEnvironment";
 
 export interface CollisionEventVisual {
   objectA: number;
@@ -945,18 +946,28 @@ export default function Globe({
     <div
       ref={globeContainerRef}
       style={{
-        backgroundColor: "transparent",
+        background:
+          "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(1, 4, 11, 0.86) 0%, rgba(2, 7, 19, 0.64) 55%, rgba(4, 10, 22, 0.18) 84%, rgba(4, 10, 22, 0) 100%)",
       }}
       className="relative w-full h-full min-h-[460px] overflow-hidden"
     >
-      <Canvas
-        camera={{ position: [0, 4, 19], fov: 45, near: 0.1, far: 1000 }}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-        onCreated={({ gl }) => {
-          gl.toneMapping = THREE.ACESFilmicToneMapping;
-          gl.toneMappingExposure = 1.05;
+      <div
+        className="absolute inset-0"
+        style={{
+          maskImage:
+            "radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.86) 78%, rgba(0, 0, 0, 0) 100%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.86) 78%, rgba(0, 0, 0, 0) 100%)",
         }}
       >
+        <Canvas
+          camera={{ position: [0, 4, 19], fov: 45, near: 0.1, far: 1000 }}
+          gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+          onCreated={({ gl }) => {
+            gl.toneMapping = THREE.ACESFilmicToneMapping;
+            gl.toneMappingExposure = 1.05;
+          }}
+        >
         {/* ── 360° Omnidirectional Balanced Lighting ── */}
         <ambientLight
           intensity={0.72}
@@ -967,16 +978,8 @@ export default function Globe({
         <directionalLight position={[-18, -6, -16]} intensity={0.6} color="#e0f2fe" />
         <directionalLight position={[0, 20, 0]} intensity={0.35} color="#ffffff" />
 
-        {/* ── Background Deep Starfield ── */}
-        <Stars
-          radius={80}
-          depth={40}
-          count={1800}
-          factor={4}
-          saturation={0}
-          fade
-          speed={0.4}
-        />
+        {/* ── Upgraded Deep-Space Backdrop, Multi-Layer Starfield & Orbital Rings ── */}
+        <SpaceEnvironment isInspecting={hasFocusTarget} />
 
         {/* ── Earth globe and satellites ── */}
         <Suspense fallback={<EarthFallback />}>
@@ -1036,7 +1039,8 @@ export default function Globe({
             userInteractingRef.current = false;
           }}
         />
-      </Canvas>
+        </Canvas>
+      </div>
 
       {/* ── Top-Left Frame HUD Badge ── */}
       <div className="absolute top-3 left-3 flex items-center gap-2 rounded-md border border-slate-700/60 bg-slate-950/85 px-2.5 py-1 text-[11px] font-mono text-sky-300 backdrop-blur-md pointer-events-none select-none shadow-lg">
