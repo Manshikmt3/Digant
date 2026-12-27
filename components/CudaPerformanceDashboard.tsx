@@ -23,11 +23,6 @@ interface BenchmarkData {
   versions: string[];
   dataset_sizes: number[];
   records: Benchmark[];
-  pending_versions: {
-    version: string;
-    feature: string;
-    status: string;
-  }[];
 }
 
 export default function CudaPerformanceDashboard() {
@@ -71,16 +66,39 @@ export default function CudaPerformanceDashboard() {
     ...records.map((r) => r.speedup_cpu_grid)
   );
 
+  const groups = new Map<string, Benchmark[]>();
+
+  for (const record of records) {
+    const key = `${record.version}-${record.threshold_km}`;
+    const group = groups.get(key) ?? [];
+    group.push(record);
+    groups.set(key, group);
+  }
+
+  const summaries = Array.from(groups.values()).map((runs) => ({
+    version: runs[0].version,
+    threshold: runs[0].threshold_km,
+    count: runs.length,
+    average: runs.reduce(
+      (sum, r) => sum + r.gpu_grid_ms, 0
+    ) / runs.length,
+    best: Math.min(...runs.map((r) => r.gpu_grid_ms)),
+  })).sort((a, b) =>
+    a.version.localeCompare(b.version, undefined, {
+      numeric: true
+    }) || a.threshold - b.threshold
+  );
+
   const maxTime = Math.max(
     1,
-    ...records.map((r) => r.gpu_grid_ms)
+    ...summaries.map((r) => r.average)
   );
 
   return (
     <section className="space-y-6 app-panel rounded-2xl p-6">
       <header>
         <h2 className="text-2xl font-bold">
-          CUDA Performance Analytics
+          CUDA Scalability &amp; Performance
         </h2>
         <p className="text-sm text-slate-300">
           PARAM Rudra | Historical synthetic benchmarks
@@ -89,7 +107,7 @@ export default function CudaPerformanceDashboard() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="space-y-2">
-          <span>Dataset size</span>
+          <span>Benchmark size</span>
           <select
             className="block w-full app-control rounded-lg p-2"
             value={size}
@@ -97,14 +115,14 @@ export default function CudaPerformanceDashboard() {
           >
             {data.dataset_sizes.map((n) => (
               <option key={n} value={n}>
-                {n.toLocaleString()} satellites
+                {n.toLocaleString()} simulated objects
               </option>
             ))}
           </select>
         </label>
 
         <label className="space-y-2">
-          <span>CUDA version</span>
+          <span>CUDA algorithm version</span>
           <select
             className="block w-full app-control rounded-lg p-2"
             value={version}
@@ -120,10 +138,10 @@ export default function CudaPerformanceDashboard() {
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {[
-          ["Historical measurements", data.measurement_count],
-          ["Selected measurements", records.length],
+          ["Recorded benchmark runs", data.measurement_count],
+          ["Selected runs", records.length],
           ["Peak speedup", records.length ? `${peak.toFixed(2)}x` : "N/A"],
-          ["Fastest GPU", fastest ? `${fastest.gpu_grid_ms.toFixed(3)} ms` : "N/A"]
+          ["Best GPU runtime", fastest ? `${fastest.gpu_grid_ms.toFixed(3)} ms` : "N/A"]
         ].map(([label, value]) => (
           <div key={label} className="app-panel rounded-xl p-4">
             <p className="text-sm text-slate-300">{label}</p>
@@ -134,32 +152,41 @@ export default function CudaPerformanceDashboard() {
 
       <div className="space-y-3">
         <h3 className="font-semibold">
-          GPU Runtime Comparison
+          Average GPU Runtime by Version
         </h3>
 
         <p className="text-xs text-slate-400">
-          Lower execution time is better.
+          Grouped by version and distance threshold.
         </p>
 
-        {records.map((r) => (
-          <div key={`${r.job_id}-${r.run_index}`}>
+        {summaries.map((r) => (
+          <div key={`${r.version}-${r.threshold}`}>
             <div className="flex justify-between text-xs">
-              <span>V{r.version} | Job {r.job_id}</span>
-              <span>{r.gpu_grid_ms.toFixed(3)} ms</span>
+              <span>
+                V{r.version} | {r.threshold} km | {r.count} runs
+              </span>
+              <span>{r.average.toFixed(3)} ms</span>
             </div>
             <div className="mt-1 h-3 rounded bg-slate-500/20">
               <div
                 className="h-3 rounded bg-teal-500"
                 style={{
-                  width: `${r.gpu_grid_ms / maxTime * 100}%`
+                  width: `${r.average / maxTime * 100}%`
                 }}
               />
             </div>
+            <p className="mt-1 text-xs text-slate-400">
+              Best: {r.best.toFixed(3)} ms
+            </p>
           </div>
         ))}
       </div>
 
-      <div className="overflow-x-auto">
+      <details className="space-y-3">
+        <summary className="cursor-pointer font-semibold">
+          Detailed benchmark measurements
+        </summary>
+        <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b border-white/10">
@@ -174,7 +201,7 @@ export default function CudaPerformanceDashboard() {
           <tbody>
             {records.map((r) => (
               <tr
-                key={`${r.job_id}-${r.run_index}`}
+                key={`${r.version}-${r.job_id}-${r.run_index}-${r.satellites}-${r.threshold_km}`}
                 className="border-b border-white/10"
               >
                 <td className="p-2">V{r.version}</td>
@@ -198,27 +225,15 @@ export default function CudaPerformanceDashboard() {
         )}
       </div>
 
-      <div className="space-y-3">
-        <h3 className="font-semibold">Upcoming Implementations</h3>
-
-        {data.pending_versions.map((item) => (
-          <div
-            key={item.version}
-            className="flex flex-wrap items-center justify-between rounded-lg border border-white/10 bg-white/5 p-3"
-          >
-            <span>V{item.version}: {item.feature}</span>
-            <span className="text-sm text-amber-400">
-              Pending GPU validation
-            </span>
-          </div>
-        ))}
-      </div>
+      </details>
 
       <p className="text-xs text-slate-400">
         Historical results are from separate Slurm jobs.
         Exact pair agreement does not establish real-world
         collision prediction accuracy.
       </p>
+
+      
     </section>
   );
 }

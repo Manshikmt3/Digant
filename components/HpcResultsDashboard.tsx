@@ -847,7 +847,7 @@ export default function HpcResultsDashboard() {
           {([
             ["cpu", "CPU / OpenMP"],
             ["cuda", "CUDA GPU"],
-            ["param", "Hybrid HPC & Orbital Analysis"],
+            ["param", "Hybrid HPC"],
           ] as const).map(([key, label]) => (
             <button
               key={key}
