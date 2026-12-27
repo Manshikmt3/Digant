@@ -49,3 +49,5 @@ next-env.d.ts
 *.sqlite
 *.qdstrm
 __pycache__/
+
+/.orbit-cache/

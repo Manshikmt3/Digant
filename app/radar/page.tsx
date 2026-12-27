@@ -75,7 +75,7 @@ export default function RadarPage() {
   useEffect(() => {
     let active = true;
     setSimulationStartMs(Date.now());
-    fetch("/data/active.txt", { cache: "no-store" })
+    fetch("/api/orbits", { cache: "no-store" })
       .then((response) => {
         if (!response.ok) {
           throw new Error(`TLE catalog request failed (${response.status})`);
