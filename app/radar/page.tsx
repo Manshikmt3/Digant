@@ -51,7 +51,7 @@ export default function RadarPage() {
   const [simulationStartMs, setSimulationStartMs] = useState<number | null>(null);
   const [satelliteCount, setSatelliteCount] = useState(1000);
   const [workerCount, setWorkerCount] = useState(4);
-  const [simSpeed, setSimSpeed] = useState(5);
+  const [simSpeed, setSimSpeed] = useState(1);
   const [thresholdKm, setThresholdKm] = useState(50);
   const [riskThresholds, setRiskThresholds] = useState<RiskThresholds>(
     DEFAULT_RISK_THRESHOLDS
@@ -216,7 +216,7 @@ export default function RadarPage() {
         <section className="app-fade-up flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Live orbital monitor
+              Orbital monitor
             </h1>
             <p className="mt-1 max-w-xl text-sm text-slate-300">
               Track active satellites in 3D and screen close approaches.
