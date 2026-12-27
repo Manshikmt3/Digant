@@ -1,6 +1,6 @@
-# OURE — Earth Monitoring and HPC Benchmarks
+# DIGANT — Earth Monitoring and HPC Benchmarks
 
-OURE combines an Earth-and-satellite visualization with native CPU benchmarks for SGP4 orbit propagation and satellite collision screening.
+DIGANT combines an Earth-and-satellite visualization with native CPU benchmarks for SGP4 orbit propagation and satellite collision screening.
 
 ## Web application
 
