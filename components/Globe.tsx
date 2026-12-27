@@ -1128,6 +1128,16 @@ export default function Globe({
           warningLevel={warningLevel}
         />
 
+        {/* ── Exact SGP4 Orbit Paths for Conjunction Satellites ── */}
+        <ConjunctionOrbits
+          tles={tles}
+          pair={pair}
+          collisionEvents={collisionEvents}
+          visibleRisks={visibleRisks}
+          simTimeRef={simTimeRef}
+          snapshotSimTimeRef={snapshotSimTimeRef}
+        />
+
         {/* ── Camera Focus Controller ── */}
         <CameraFocusController
           positionsRef={positionsRef}
@@ -1200,7 +1210,7 @@ export default function Globe({
           >
             {pair && activeEventIndex >= 0
               ? `${activeEventIndex + 1} / ${sortedEvents.length}`
-              : `Inspect (${sortedEvents.length})`}
+              : `– / ${sortedEvents.length}`}
           </button>
           <button
             type="button"
