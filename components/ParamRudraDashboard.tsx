@@ -1,5 +1,7 @@
 "use client";
 
+
+
 import { useEffect, useMemo, useState } from "react";
 
 type DashboardVersion = "v81" | "v9";
@@ -124,13 +126,7 @@ function ParamRudraResults({
   const [error, setError] = useState("");
   const [ranks, setRanks] = useState(2);
   const [mode, setMode] = useState("FULL");
-  const [threshold, setThreshold] = useState(version === "v9" ? 50 : 100);
-  const [search, setSearch] = useState("");
-  const [page, setPage] = useState(0);
-  const [hideModules, setHideModules] =
-    useState(false);
 
-  const pageSize = 20;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -178,27 +174,12 @@ function ParamRudraResults({
     return () => controller.abort();
   }, [version]);
 
-  const filtered = useMemo(() => {
-    const query = search.trim().toLowerCase();
-
-    return (data?.conjunctions ?? []).filter(e => {
-      if (e.distance_km > threshold) return false;
-
-      if (
-        hideModules &&
-        e.classification === "STATION_MODULE_PAIR"
-      ) return false;
-
-      const text = [
-        e.satellite_a.name,
-        e.satellite_a.id,
-        e.satellite_b.name,
-        e.satellite_b.id
-      ].join(" ").toLowerCase();
-
-      return text.includes(query);
-    });
-  }, [data, threshold, search, hideModules]);
+  const visible = useMemo(() => {
+    return (data?.conjunctions ?? [])
+      .filter(e => e.classification !== "STATION_MODULE_PAIR")
+      .sort((a, b) => a.distance_km - b.distance_km)
+      .slice(0, 10);
+  }, [data]);
 
   const hourly = useMemo(() => {
     const groups = new Map<string, number>();
@@ -243,29 +224,18 @@ function ParamRudraResults({
     b => b.mpi_ranks === ranks && b.mode === mode
   ) ?? summary.selected_configuration;
 
-  const totalPages = Math.max(
-    1, Math.ceil(filtered.length / pageSize)
-  );
 
   const maxHourly = Math.max(
     1, ...hourly.map(h => h.count)
   );
 
-  const visible = filtered.slice(
-    page * pageSize,
-    (page + 1) * pageSize
-  );
 
   return (
     <section className="my-6 space-y-5">
 
       <div className="app-panel p-5">
-        <p className="text-xs font-semibold uppercase text-teal-400">
-          High Performance Computing
-        </p>
-
         <h2 className="mt-1 text-2xl font-bold text-slate-100">
-          Param Rudra Simulation Results — {summary.engine_version ??
+          Param Rudra Results — {summary.engine_version ??
             (version === "v9" ? "V9" : "V8.1")}
         </h2>
 
@@ -276,22 +246,17 @@ function ParamRudraResults({
 
         <p className="mt-2 text-xs text-slate-400">
           {version === "v9"
-            ? "Snapshot-based simulation:"
-            : "Historical simulation:"}
-          {" "}{summary.simulation_start}
-          {" to "}{summary.simulation_end}
+            ? "Prediction window:"
+            : "Historical prediction window:"}
+          {" "}{new Date(summary.simulation_start).toLocaleString("en-GB", { timeZone: "UTC" })}
+          {" to "}{new Date(summary.simulation_end).toLocaleString("en-GB", { timeZone: "UTC" })} UTC
         </p>
 
-        <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
-          {version === "v9"
-            ? "Velocity-aware predictions from a refreshed orbital snapshot."
-            : "Historical TLE predictions."}
-          {" "}Not live tracking or confirmed collisions.
-          Collision probability is unavailable.
+        <p className="mt-3 text-xs leading-relaxed text-slate-400">
           {summary.data_source && (
             <span className="mt-2 block">
               Source: {summary.data_source}
-              {" | Retrieved: "}{summary.fetched_at}
+              {" | Retrieved: "}{summary.fetched_at ? new Date(summary.fetched_at).toLocaleString("en-GB", { timeZone: "UTC" }) + " UTC" : "Unavailable"}
             </span>
           )}
         </p>
@@ -530,58 +495,8 @@ function ParamRudraResults({
       <div className="app-panel space-y-4 p-5">
 
         <h3 className="text-lg font-bold text-slate-100">
-          Refined Satellite Proximity Results
+          Top 10 Closest Predicted Approaches
         </h3>
-
-        <div className="flex flex-wrap items-center gap-3">
-
-          <input
-            className="min-w-48 rounded-lg border p-2 text-sm"
-            placeholder="Search satellite name or ID"
-            value={search}
-            onChange={e => {
-              setSearch(e.target.value);
-              setPage(0);
-            }}
-          />
-
-          <label className="text-sm">
-            Distance at most
-            <select
-              className="ml-2 rounded-lg border p-2"
-              value={threshold}
-              onChange={e => {
-                setThreshold(Number(e.target.value));
-                setPage(0);
-              }}
-            >
-              {[1, 5, 10, 25, 50, 100].filter(
-                n => n <= (summary.screening_threshold_km ?? 100)
-              ).map(n => (
-                <option key={n} value={n}>
-                  {n} km
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="flex items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              checked={hideModules}
-              onChange={e => {
-                setHideModules(e.target.checked);
-                setPage(0);
-              }}
-            />
-            Hide known station module pairs
-          </label>
-
-        </div>
-
-        <p className="text-sm font-semibold">
-          {filtered.length.toLocaleString()} matching pairs
-        </p>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
@@ -591,10 +506,9 @@ function ParamRudraResults({
                 {[
                   "Satellite A",
                   "Satellite B",
-                  "Distance (km)",
+                  "Distance (m)",
                   "Relative speed (km/s)",
-                  "Refined TCA (UTC)",
-                  "Classification"
+                  "Refined TCA (UTC)"
                 ].map(label => (
                   <th key={label} className="p-3">
                     {label}
@@ -624,19 +538,15 @@ function ParamRudraResults({
                   </td>
 
                   <td className="p-3 font-semibold">
-                    {e.distance_km.toFixed(6)}
+                    {(e.distance_km * 1000).toFixed(2)}
                   </td>
 
                   <td className="p-3">
-                    {e.relative_speed_km_s.toFixed(4)}
+                    {e.relative_speed_km_s.toFixed(2)}
                   </td>
 
                   <td className="p-3">
                     {e.tca_utc}
-                  </td>
-
-                  <td className="p-3">
-                    {e.classification.replaceAll("_", " ")}
                   </td>
                 </tr>
               ))}
@@ -651,35 +561,11 @@ function ParamRudraResults({
           </p>
         )}
 
-        <div className="flex items-center justify-between">
-
-          <button
-            type="button"
-            className="app-button app-button-secondary"
-            disabled={page === 0}
-            onClick={() => setPage(p => p - 1)}
-          >
-            Previous
-          </button>
-
-          <span className="text-xs">
-            Page {page + 1} of {totalPages}
-          </span>
-
-          <button
-            type="button"
-            className="app-button app-button-secondary"
-            disabled={page + 1 >= totalPages}
-            onClick={() => setPage(p => p + 1)}
-          >
-            Next
-          </button>
-
-        </div>
+        
 
         <p className="text-xs text-slate-400">
           One refined minimum per satellite pair.
-          Classifications are preliminary.
+          
           Distance alone does not establish collision risk.
         </p>
 
@@ -717,6 +603,8 @@ export default function ParamRudraDashboard() {
       </div>
 
       <ParamRudraResults key={version} version={version} />
+
+      
     </section>
   );
 }
