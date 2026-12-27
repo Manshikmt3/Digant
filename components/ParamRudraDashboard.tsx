@@ -2,6 +2,17 @@
 
 import { useEffect, useMemo, useState } from "react";
 
+type DashboardVersion = "v81" | "v9";
+
+interface ReferenceBenchmark {
+  simulation_hours: number;
+  baseline_pairs: number;
+  reference_pairs: number;
+  v9_pairs: number;
+  reference_coverage_pct: number;
+  reference_speedup: number;
+}
+
 interface Benchmark {
   job_id: number;
   mpi_ranks: number;
@@ -14,6 +25,13 @@ interface Benchmark {
 }
 
 interface Summary {
+  engine_version?: string;
+  data_source?: string;
+  fetched_at?: string;
+  screening_threshold_km?: number;
+  reference_coverage_pct?: number;
+  reference_speedup?: number;
+  reference_missed_pairs?: number;
   cluster: string;
   gpu: string;
   cpu_cores: number;
@@ -51,6 +69,7 @@ interface Timeline {
 
 interface DashboardData {
   summary: Summary;
+  referenceBenchmarks: ReferenceBenchmark[];
   benchmarks: Benchmark[];
   conjunctions: Event[];
   timeline: Timeline[];
@@ -58,10 +77,11 @@ interface DashboardData {
 
 async function loadJSON<T>(
   filename: string,
-  signal: AbortSignal
+  signal: AbortSignal,
+  version: DashboardVersion
 ): Promise<T> {
   const response = await fetch(
-    `/data/hpc/v81/${filename}.json`,
+    `/data/hpc/${version}/${filename}.json`,
     { signal, cache: "no-store" }
   );
 
@@ -93,14 +113,18 @@ function Metric({
   );
 }
 
-export default function ParamRudraDashboard() {
+function ParamRudraResults({
+  version
+}: {
+  version: DashboardVersion
+}) {
   const [data, setData] =
     useState<DashboardData | null>(null);
 
   const [error, setError] = useState("");
   const [ranks, setRanks] = useState(2);
-  const [mode, setMode] = useState("SAMPLED");
-  const [threshold, setThreshold] = useState(100);
+  const [mode, setMode] = useState("FULL");
+  const [threshold, setThreshold] = useState(version === "v9" ? 50 : 100);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(0);
   const [hideModules, setHideModules] =
@@ -113,13 +137,19 @@ export default function ParamRudraDashboard() {
     const signal = controller.signal;
 
     Promise.all([
-      loadJSON<Summary>("summary", signal),
-      loadJSON<Benchmark[]>("benchmarks", signal),
-      loadJSON<Event[]>("conjunctions", signal),
-      loadJSON<Timeline[]>("timeline", signal)
+      loadJSON<Summary>("summary", signal, version),
+      loadJSON<Benchmark[]>("benchmarks", signal, version),
+      loadJSON<Event[]>("conjunctions", signal, version),
+      loadJSON<Timeline[]>("timeline", signal, version),
+      version === "v9"
+        ? loadJSON<ReferenceBenchmark[]>(
+            "reference-benchmarks", signal, version
+          )
+        : Promise.resolve([] as ReferenceBenchmark[])
     ])
       .then(([summary, benchmarks,
-              conjunctions, timeline]) => {
+              conjunctions, timeline, referenceBenchmarks]) => {
+        if (signal.aborted) return;
         if (
           conjunctions.length !== summary.unique_pairs ||
           timeline.length !== summary.timestamps
@@ -131,7 +161,8 @@ export default function ParamRudraDashboard() {
           summary,
           benchmarks,
           conjunctions,
-          timeline
+          timeline,
+          referenceBenchmarks
         });
       })
       .catch((err: unknown) => {
@@ -145,13 +176,13 @@ export default function ParamRudraDashboard() {
       });
 
     return () => controller.abort();
-  }, []);
+  }, [version]);
 
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
 
     return (data?.conjunctions ?? []).filter(e => {
-      if (e.distance_km >= threshold) return false;
+      if (e.distance_km > threshold) return false;
 
       if (
         hideModules &&
@@ -234,7 +265,8 @@ export default function ParamRudraDashboard() {
         </p>
 
         <h2 className="mt-1 text-2xl font-bold text-slate-100">
-          Param Rudra Simulation Results
+          Param Rudra Simulation Results — {summary.engine_version ??
+            (version === "v9" ? "V9" : "V8.1")}
         </h2>
 
         <p className="mt-2 text-sm text-slate-300">
@@ -243,15 +275,25 @@ export default function ParamRudraDashboard() {
         </p>
 
         <p className="mt-2 text-xs text-slate-400">
-          Historical simulation:
+          {version === "v9"
+            ? "Snapshot-based simulation:"
+            : "Historical simulation:"}
           {" "}{summary.simulation_start}
           {" to "}{summary.simulation_end}
         </p>
 
         <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
-          Historical TLE predictions, not live tracking
-          or confirmed collisions.
+          {version === "v9"
+            ? "Velocity-aware predictions from a refreshed orbital snapshot."
+            : "Historical TLE predictions."}
+          {" "}Not live tracking or confirmed collisions.
           Collision probability is unavailable.
+          {summary.data_source && (
+            <span className="mt-2 block">
+              Source: {summary.data_source}
+              {" | Retrieved: "}{summary.fetched_at}
+            </span>
+          )}
         </p>
       </div>
 
@@ -274,6 +316,68 @@ export default function ParamRudraDashboard() {
         />
       </div>
 
+      {version === "v9" && (
+        <div className="app-panel space-y-4 p-5">
+          <h3 className="text-lg font-bold text-slate-100">
+            Velocity-Aware Reference Validation
+          </h3>
+
+          <div className="grid gap-3 sm:grid-cols-3">
+            <Metric
+              label="Reference coverage"
+              value={`${summary.reference_coverage_pct?.toFixed(2)}%`}
+            />
+            <Metric
+              label="Reference simulation speedup"
+              value={`${summary.reference_speedup?.toFixed(3)}x`}
+            />
+            <Metric
+              label="Missed reference pairs"
+              value={summary.reference_missed_pairs ?? 0}
+            />
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-slate-800">
+                <tr>
+                  {[
+                    "Duration",
+                    "V8.1 (10s)",
+                    "Reference (1s)",
+                    "V9 (10s)",
+                    "Coverage",
+                    "Speedup"
+                  ].map(label => (
+                    <th key={label} className="p-3">
+                      {label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {data.referenceBenchmarks.map(b => (
+                  <tr key={b.simulation_hours}
+                      className="border-b border-slate-700">
+                    <td className="p-3">{b.simulation_hours}h</td>
+                    <td className="p-3">{b.baseline_pairs.toLocaleString()}</td>
+                    <td className="p-3">{b.reference_pairs.toLocaleString()}</td>
+                    <td className="p-3 font-semibold">{b.v9_pairs.toLocaleString()}</td>
+                    <td className="p-3">{b.reference_coverage_pct.toFixed(2)}%</td>
+                    <td className="p-3">{b.reference_speedup.toFixed(2)}x</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p className="text-xs text-slate-400">
+            Coverage is measured against the one-second
+            numerical reference, not real-world collision accuracy.
+          </p>
+        </div>
+      )}
+
       <div className="app-panel space-y-4 p-5">
 
         <h3 className="text-lg font-bold text-slate-100">
@@ -287,11 +391,20 @@ export default function ParamRudraDashboard() {
             <select
               className="ml-2 rounded-lg border p-2"
               value={ranks}
-              onChange={e =>
-                setRanks(Number(e.target.value))
-              }
+              onChange={e => {
+                const rank = Number(e.target.value);
+                setRanks(rank);
+                const next = benchmarks.find(
+                  b => b.mpi_ranks === rank && b.mode === mode
+                ) ?? benchmarks.find(
+                  b => b.mpi_ranks === rank
+                );
+                if (next) setMode(next.mode);
+              }}
             >
-              {[1, 2, 4].map(n => (
+              {[...new Set(benchmarks.map(
+                b => b.mpi_ranks
+              ))].sort((a, b) => a - b).map(n => (
                 <option key={n} value={n}>
                   {n}
                 </option>
@@ -306,7 +419,9 @@ export default function ParamRudraDashboard() {
               value={mode}
               onChange={e => setMode(e.target.value)}
             >
-              {["FULL", "SAMPLED", "FAST"].map(m => (
+              {[...new Set(benchmarks.filter(
+                b => b.mpi_ranks === ranks
+              ).map(b => b.mode))].map(m => (
                 <option key={m}>{m}</option>
               ))}
             </select>
@@ -320,11 +435,11 @@ export default function ParamRudraDashboard() {
             value={`${selected.workflow_seconds.toFixed(3)} s`}
           />
           <Metric
-            label="Speedup vs 1-rank FULL"
+            label="MPI compute speedup"
             value={`${selected.speedup.toFixed(3)}x`}
           />
           <Metric
-            label="Runtime reduction"
+            label="MPI compute time reduction"
             value={`${selected.reduction_pct.toFixed(2)}%`}
           />
           <Metric
@@ -384,7 +499,7 @@ export default function ParamRudraDashboard() {
         </h3>
 
         <p className="mb-4 text-xs text-slate-400">
-          Maximum simultaneous proximity pairs
+          Maximum sampled proximity pairs
           within each UTC hour.
         </p>
 
@@ -431,7 +546,7 @@ export default function ParamRudraDashboard() {
           />
 
           <label className="text-sm">
-            Distance below
+            Distance at most
             <select
               className="ml-2 rounded-lg border p-2"
               value={threshold}
@@ -440,7 +555,9 @@ export default function ParamRudraDashboard() {
                 setPage(0);
               }}
             >
-              {[1, 5, 10, 25, 50, 100].map(n => (
+              {[1, 5, 10, 25, 50, 100].filter(
+                n => n <= (summary.screening_threshold_km ?? 100)
+              ).map(n => (
                 <option key={n} value={n}>
                   {n} km
                 </option>
@@ -568,6 +685,38 @@ export default function ParamRudraDashboard() {
 
       </div>
 
+    </section>
+  );
+}
+
+
+export default function ParamRudraDashboard() {
+  const [version, setVersion] =
+    useState<DashboardVersion>("v9");
+
+  return (
+    <section>
+      <div className="app-panel my-4 p-4">
+        <label className="text-sm font-semibold">
+          Orbital engine
+          <select
+            className="ml-3 rounded-lg border bg-slate-800 p-2 text-slate-100"
+            value={version}
+            onChange={e =>
+              setVersion(e.target.value as DashboardVersion)
+            }
+          >
+            <option value="v9">
+              V9 — Velocity-aware SatNOGS
+            </option>
+            <option value="v81">
+              V8.1 — Historical TLE
+            </option>
+          </select>
+        </label>
+      </div>
+
+      <ParamRudraResults key={version} version={version} />
     </section>
   );
 }
