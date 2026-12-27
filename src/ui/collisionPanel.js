@@ -14,6 +14,7 @@ import { COLLISION_CONFIG } from "../collision/config.js";
 import { runSequentialCollisionDetection } from "../collision/sequential.js";
 import { ParallelCollisionEngine } from "../collision/parallel.js";
 import { compareCollisionResults } from "../collision/verify.js";
+import OureToolsDrawerContent from "../../components/OureToolsDrawerContent";
 
 /**
  * Collisions & HPC Benchmark Panel
@@ -31,8 +32,17 @@ export default function CollisionPanel({
   onEventsChange = () => {},
   onRiskThresholdsChange = () => {},
   isOpen = true,
-  onClose = () => {}
+  onClose = () => {},
+  primaryNoradId = "",
+  secondaryNoradId = "",
+  onChangePrimaryNoradId = () => {},
+  onChangeSecondaryNoradId = () => {},
+  onEscapeTrajectory = () => {},
+  onDebrisCloud = () => {},
+  onWarningLevel = () => {},
+  onFocusNoradPair = () => {}
 }) {
+  const [panelTab, setPanelTab] = useState("live");
   const [mode, setMode] = useState("parallel");
   const [workerCount, setWorkerCount] = useState(() =>
     typeof navigator !== "undefined" ? Math.min(4, navigator.hardwareConcurrency || 4) : 4
@@ -285,6 +295,43 @@ export default function CollisionPanel({
 
       {/* Main Body */}
       <div className="flex-1 overflow-y-auto p-5 space-y-5">
+        {/* Panel View Tabs */}
+        <div className="grid grid-cols-3 gap-1 rounded-xl border border-slate-800 bg-slate-950/80 p-1 text-[11px] font-semibold">
+          {[
+            { id: "live", label: "Live JS" },
+            { id: "pair", label: "Pair & Avoid" },
+            { id: "ops", label: "CDM / Fleet" },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setPanelTab(tab.id)}
+              className={`rounded-lg py-1.5 transition-all cursor-pointer ${
+                panelTab === tab.id
+                  ? "bg-gradient-to-r from-[#1e5f8a] to-[#2a9d8f] text-white shadow-sm"
+                  : "text-slate-400 hover:text-slate-200"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {panelTab !== "live" ? (
+          <OureToolsDrawerContent
+            mode={panelTab}
+            tles={tles}
+            primaryNoradId={primaryNoradId}
+            secondaryNoradId={secondaryNoradId}
+            onChangePrimary={onChangePrimaryNoradId}
+            onChangeSecondary={onChangeSecondaryNoradId}
+            onEscapeTrajectory={onEscapeTrajectory}
+            onDebrisCloud={onDebrisCloud}
+            onWarningLevel={onWarningLevel}
+            onFocusNoradPair={onFocusNoradPair}
+          />
+        ) : (
+        <>
         {detectionError && (
           <div
             className="rounded-xl border border-rose-500/40 bg-rose-950/60 px-3.5 py-2.5 text-xs text-rose-200"
@@ -810,6 +857,8 @@ export default function CollisionPanel({
                 </div>
               )}
             </div>
+        </>
+        )}
       </div>
     </div>
   );

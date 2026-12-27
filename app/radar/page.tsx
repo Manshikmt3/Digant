@@ -9,6 +9,7 @@ import {
   Database,
   Layers3,
   Radio,
+  Search,
   ShieldAlert,
   Zap,
 } from "lucide-react";
@@ -20,10 +21,13 @@ import {
   riskOf,
 } from "@/lib/types";
 import { parseTlesWithStats } from "@/lib/tle";
+import { SATELLITE_FILTERS, getSatelliteCategory } from "@/lib/catalogFilters";
 import { usePropagation } from "@/hooks/usePropagation";
 import { bruteForce, gridScreen } from "@/lib/screening";
 import AppHeader from "@/components/AppHeader";
 import ConjunctionTable from "@/components/ConjunctionTable";
+import SatelliteInspector from "@/components/SatelliteInspector";
+import HighRiskForecastTable, { type HighRiskRow } from "@/components/HighRiskForecastTable";
 import type { CollisionEventVisual } from "@/components/Globe";
 
 const CollisionPanel = dynamic(() => import("@/src/ui/collisionPanel"), {
@@ -71,6 +75,59 @@ export default function RadarPage() {
   const [utcTime, setUtcTime] = useState("");
   const [collisionPanelOpen, setCollisionPanelOpen] = useState(false);
   const [focusedObject, setFocusedObject] = useState<number | null>(null);
+  const [selectedSatIndex, setSelectedSatIndex] = useState<number | null>(null);
+  const [catalogSearch, setCatalogSearch] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("ALL");
+  const [timeOffsetMinutes, setTimeOffsetMinutes] = useState(0);
+  const [primaryNoradId, setPrimaryNoradId] = useState("");
+  const [secondaryNoradId, setSecondaryNoradId] = useState("");
+  const [escapeTrajectory, setEscapeTrajectory] = useState<number[][] | null>(null);
+  const [debrisCloud, setDebrisCloud] = useState<number[][] | null>(null);
+  const [warningLevel, setWarningLevel] = useState<string | null>(null);
+  const [syncStatus, setSyncStatus] = useState<{
+    last_updated: string | null;
+    next_update: string | null;
+    is_stale?: boolean;
+    last_status?: string;
+    data_source?: string | null;
+  } | null>(null);
+  const [forecastItems, setForecastItems] = useState<HighRiskRow[]>([]);
+  const [forecastComputedAt, setForecastComputedAt] = useState<string | null>(null);
+  const [forecastError, setForecastError] = useState("");
+  const [forecastLoading, setForecastLoading] = useState(false);
+
+  const loadOureStatusAndForecast = useCallback(() => {
+    setForecastLoading(true);
+    Promise.all([
+      fetch("/api/oure/catalog/status", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
+      fetch("/api/oure/conjunctions/high-risk", { cache: "no-store" })
+        .then(async (r) => {
+          if (!r.ok) {
+            const d = await r.json().catch(() => null);
+            throw new Error(d?.detail || `Forecast unavailable (${r.status})`);
+          }
+          return r.json();
+        }),
+    ])
+      .then(([statusData, forecastData]) => {
+        if (statusData) setSyncStatus(statusData);
+        setForecastItems(forecastData.items ?? []);
+        setForecastComputedAt(forecastData.computed_at ?? null);
+        setForecastError("");
+      })
+      .catch((err: unknown) => {
+        setForecastError(
+          err instanceof Error
+            ? err.message
+            : "OURE backend is not running. Start it to view 72-hour Pc forecasts."
+        );
+      })
+      .finally(() => {
+        setForecastLoading(false);
+      });
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -96,12 +153,13 @@ export default function RadarPage() {
 
     const updateTime = () => setUtcTime(`${new Date().toISOString().slice(11, 19)} UTC`);
     updateTime();
+    loadOureStatusAndForecast();
     const timer = window.setInterval(updateTime, 1000);
     return () => {
       active = false;
       window.clearInterval(timer);
     };
-  }, []);
+  }, [loadOureStatusAndForecast]);
 
   const catalog = useMemo(() => {
     if (!rawTleText || simulationStartMs === null) {
@@ -128,7 +186,45 @@ export default function RadarPage() {
     simTimeRef,
     snapshotSimTimeRef,
     latencyMs,
-  } = usePropagation(tles, workerCount, simSpeed, simulationStartMs ?? undefined);
+  } = usePropagation(tles, workerCount, simSpeed, simulationStartMs ?? undefined, timeOffsetMinutes);
+
+  const visibleMask = useMemo(() => {
+    if (categoryFilter === "ALL" || tles.length === 0) return null;
+    const mask = new Uint8Array(tles.length);
+    for (let i = 0; i < tles.length; i += 1) {
+      mask[i] = getSatelliteCategory(tles[i].name) === categoryFilter ? 1 : 0;
+    }
+    return mask;
+  }, [tles, categoryFilter]);
+
+  const searchMatches = useMemo(() => {
+    const q = catalogSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const matches: Array<{ index: number; tle: Tle }> = [];
+    for (let i = 0; i < tles.length; i += 1) {
+      if (
+        tles[i].name.toLowerCase().includes(q) ||
+        tles[i].noradId.toLowerCase().includes(q)
+      ) {
+        matches.push({ index: i, tle: tles[i] });
+        if (matches.length >= 8) break;
+      }
+    }
+    return matches;
+  }, [catalogSearch, tles]);
+
+  const focusNoradPair = useCallback(
+    (pId: string, sId: string) => {
+      const norm = (id: string) => id.trim().replace(/^0+/, "") || "0";
+      const idxA = tles.findIndex((t) => norm(t.noradId) === norm(pId));
+      const idxB = tles.findIndex((t) => norm(t.noradId) === norm(sId));
+      if (idxA >= 0 && idxB >= 0) {
+        setSelectedPair([idxA, idxB]);
+        setFocusedObject(idxA);
+      }
+    },
+    [tles]
+  );
 
   const throughputSatsPerSec = useMemo(() => {
     if (latencyMs <= 0 || tles.length === 0) return 0;
@@ -259,6 +355,14 @@ export default function RadarPage() {
               tles={tles}
               collisionEvents={collisionEvents}
               focusedObject={focusedObject}
+              onSelectSat={(idx) => {
+                setSelectedSatIndex(idx);
+                setFocusedObject(idx);
+              }}
+              visibleMask={visibleMask}
+              escapeTrajectory={escapeTrajectory}
+              debrisCloud={debrisCloud}
+              warningLevel={warningLevel}
             />
           </div>
         </section>
@@ -298,6 +402,32 @@ export default function RadarPage() {
             importance="Measures how efficiently your browser scales orbital propagation."
           />
         </section>
+
+        {/* ── Clicked Satellite Details Card (13 fields) ── */}
+        {selectedSatIndex !== null && tles[selectedSatIndex] && (
+          <SatelliteInspector
+            tle={tles[selectedSatIndex]}
+            simTimeMs={
+              snapshotSimTimeRef.current > 0
+                ? snapshotSimTimeRef.current
+                : (simulationStartMs ?? Date.now()) + timeOffsetMinutes * 60_000
+            }
+            isPrimary={primaryNoradId === tles[selectedSatIndex].noradId}
+            isSecondary={secondaryNoradId === tles[selectedSatIndex].noradId}
+            onSetPrimary={() => {
+              setPrimaryNoradId(tles[selectedSatIndex].noradId);
+              setCollisionPanelOpen(true);
+            }}
+            onSetSecondary={() => {
+              setSecondaryNoradId(tles[selectedSatIndex].noradId);
+              setCollisionPanelOpen(true);
+            }}
+            onClose={() => {
+              setSelectedSatIndex(null);
+              if (!selectedPair) setFocusedObject(null);
+            }}
+          />
+        )}
 
         {/* ── Sleek Horizontal Control Dock ── */}
         <section
@@ -399,13 +529,101 @@ export default function RadarPage() {
             </ControlGroup>
           </div>
 
+          <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ControlGroup
+              label="Catalog search"
+              summary="Find any loaded satellite by name or NORAD catalog ID."
+              importance="Quickly jump to and inspect an individual spacecraft."
+            >
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="search"
+                  value={catalogSearch}
+                  onChange={(e) => setCatalogSearch(e.target.value)}
+                  placeholder="Name or NORAD ID…"
+                  className="app-control min-h-9 py-1.5 pl-8 text-xs"
+                />
+                {searchMatches.length > 0 && (
+                  <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-48 overflow-y-auto rounded-lg border border-slate-700/80 bg-[#071322] p-1 shadow-xl">
+                    {searchMatches.map(({ index, tle }) => (
+                      <button
+                        key={tle.noradId}
+                        type="button"
+                        onClick={() => {
+                          setSelectedSatIndex(index);
+                          setFocusedObject(index);
+                          setCatalogSearch("");
+                          document
+                            .getElementById("visualization")
+                            ?.scrollIntoView({ behavior: "smooth", block: "center" });
+                        }}
+                        className="flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-[11px] text-slate-200 hover:bg-white/10"
+                      >
+                        <span className="truncate pr-2">{tle.name}</span>
+                        <span className="font-mono text-[10px] text-teal-300">{tle.noradId}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </ControlGroup>
+
+            <ControlGroup
+              label="Category filter"
+              summary="Show only satellites matching a mission category on the 3D globe."
+              importance="Isolates constellations, stations, or debris fields for clearer tracking."
+            >
+              <select
+                aria-label="Filter satellites by category"
+                value={categoryFilter}
+                onChange={(e) => setCategoryFilter(e.target.value)}
+                className="app-control min-h-9 py-1.5 text-xs"
+              >
+                {SATELLITE_FILTERS.map((f) => (
+                  <option key={f.id} value={f.id}>
+                    {f.label}
+                  </option>
+                ))}
+              </select>
+            </ControlGroup>
+
+            <ControlGroup
+              label={`Time offset (${timeOffsetMinutes === 0 ? "Live" : `${timeOffsetMinutes > 0 ? "+" : ""}${timeOffsetMinutes}m`})`}
+              summary="Scrub simulated orbital time backward or forward up to 2 hours."
+              importance="Preview upcoming satellite positions or inspect recent orbital passes."
+            >
+              <div className="flex items-center gap-2 pt-1">
+                <input
+                  type="range"
+                  min={-120}
+                  max={120}
+                  step={1}
+                  value={timeOffsetMinutes}
+                  onChange={(e) => setTimeOffsetMinutes(Number(e.target.value))}
+                  className="flex-1"
+                  aria-label="Time offset in minutes"
+                />
+                {timeOffsetMinutes !== 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setTimeOffsetMinutes(0)}
+                    className="rounded border border-white/15 bg-white/[0.06] px-2 py-1 text-[10px] font-semibold text-teal-300 hover:bg-white/10"
+                  >
+                    Live
+                  </button>
+                )}
+              </div>
+            </ControlGroup>
+          </div>
+
           <div
             id="tle-data"
             className="mt-4 scroll-mt-24 border-t border-white/10 pt-3 text-[11px] text-slate-400"
           >
             <details className="group">
               <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 select-none">
-                <span className="inline-flex items-center gap-2">
+                <span className="inline-flex flex-wrap items-center gap-2">
                   <Database className="h-3.5 w-3.5 text-teal-300" />
                   <span className="font-semibold text-slate-200">CelesTrak TLE catalog</span>
                   {catalog.stats && (
@@ -413,6 +631,17 @@ export default function RadarPage() {
                       · {catalog.stats.uniqueRecords.toLocaleString()} unique NORAD IDs (
                       {catalog.stats.totalRecords.toLocaleString()} records,{" "}
                       {catalog.stats.duplicateRecordsRemoved.toLocaleString()} duplicates removed)
+                    </span>
+                  )}
+                  {syncStatus?.last_updated && (
+                    <span className={syncStatus.is_stale ? "text-amber-300" : "text-slate-400"}>
+                      · Last updated: {new Date(syncStatus.last_updated).toISOString().slice(0, 16).replace("T", " ")} UTC
+                      {syncStatus.is_stale ? " (stale)" : ""}
+                    </span>
+                  )}
+                  {syncStatus?.next_update && (
+                    <span>
+                      · Next update: {new Date(syncStatus.next_update).toISOString().slice(0, 16).replace("T", " ")} UTC
                     </span>
                   )}
                 </span>
@@ -469,7 +698,7 @@ export default function RadarPage() {
           </section>
         )}
 
-        <section id="screening-results" className="app-fade-up scroll-mt-24" style={{ animationDelay: "160ms" }}>
+        <section id="screening-results" className="app-fade-up scroll-mt-24 space-y-5" style={{ animationDelay: "160ms" }}>
           <ConjunctionTable
             conjunctions={conjunctions}
             selectedPair={selectedPair}
@@ -477,6 +706,19 @@ export default function RadarPage() {
             tles={tles}
             thresholds={riskThresholds}
             simTimestampMs={screeningStats?.simTimestampMs ?? null}
+          />
+          <HighRiskForecastTable
+            items={forecastItems}
+            computedAt={forecastComputedAt}
+            error={forecastError}
+            loading={forecastLoading}
+            onRefresh={loadOureStatusAndForecast}
+            onSelectPair={(pId, sId) => {
+              setPrimaryNoradId(pId);
+              setSecondaryNoradId(sId);
+              focusNoradPair(pId, sId);
+              setCollisionPanelOpen(true);
+            }}
           />
         </section>
       </main>
@@ -499,6 +741,14 @@ export default function RadarPage() {
         }}
         isOpen={collisionPanelOpen}
         onClose={() => setCollisionPanelOpen(false)}
+        primaryNoradId={primaryNoradId}
+        secondaryNoradId={secondaryNoradId}
+        onChangePrimaryNoradId={setPrimaryNoradId}
+        onChangeSecondaryNoradId={setSecondaryNoradId}
+        onEscapeTrajectory={setEscapeTrajectory}
+        onDebrisCloud={setDebrisCloud}
+        onWarningLevel={setWarningLevel}
+        onFocusNoradPair={focusNoradPair}
       />
     </div>
   );
