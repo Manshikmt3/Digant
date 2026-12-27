@@ -96,10 +96,17 @@ export default function RadarPage() {
   const [forecastComputedAt, setForecastComputedAt] = useState<string | null>(null);
   const [forecastError, setForecastError] = useState("");
   const [forecastLoading, setForecastLoading] = useState(false);
+  const [celestrakLastUpdated, setCelestrakLastUpdated] = useState<string | null>(null);
 
   const loadOureStatusAndForecast = useCallback(() => {
     setForecastLoading(true);
     Promise.all([
+      fetch("/api/celestrak-status", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d?.lastUpdated) setCelestrakLastUpdated(d.lastUpdated);
+        })
+        .catch(() => null),
       fetch("/api/digant/catalog/status", { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null),
@@ -632,6 +639,11 @@ export default function RadarPage() {
                       · {catalog.stats.uniqueRecords.toLocaleString()} unique NORAD IDs (
                       {catalog.stats.totalRecords.toLocaleString()} records,{" "}
                       {catalog.stats.duplicateRecordsRemoved.toLocaleString()} duplicates removed)
+                    </span>
+                  )}
+                  {celestrakLastUpdated && (
+                    <span className="text-slate-400">
+                      · Last updated: {new Date(celestrakLastUpdated).toISOString().slice(0, 16).replace("T", " ")} UTC
                     </span>
                   )}
                   {syncStatus?.last_updated && (

@@ -550,7 +550,7 @@ export default function HpcResultsDashboard() {
   const [configEpoch, setConfigEpoch] = useState("2026-12-01T00:00:00Z");
   const [configThreshold, setConfigThreshold] = useState("50");
   const [configRepetitions, setConfigRepetitions] = useState("5");
-  const [datasetPath, setDatasetPath] = useState("public/data/active.txt");
+  const [datasetPath, setDatasetPath] = useState("public/data/benchmark-fixed.txt");
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {

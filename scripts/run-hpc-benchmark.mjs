@@ -16,7 +16,7 @@ const options = {
   epoch: "2026-12-01T00:00:00Z",
   repetitions: "5",
   thresholdKm: "50",
-  tle: path.join(root, "public", "data", "active.txt"),
+  tle: path.join(root, "public", "data", "benchmark-fixed.txt"),
   results: path.join(root, "public", "data", "hpc-results.csv"),
   positionsOut: "",
 };
