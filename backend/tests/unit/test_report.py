@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 from click.testing import CliRunner
 
-from oure.cli.cmd_report import report
+from digant.cli.cmd_report import report
 
 
 @pytest.fixture

@@ -3,9 +3,9 @@ from datetime import UTC, datetime, timedelta
 import numpy as np
 import pytest
 
-from oure.core.models import StateVector
-from oure.physics.maneuver import Maneuver, ManeuverPropagator
-from oure.physics.numerical import NumericalPropagator
+from digant.core.models import StateVector
+from digant.physics.maneuver import Maneuver, ManeuverPropagator
+from digant.physics.numerical import NumericalPropagator
 
 
 @pytest.fixture

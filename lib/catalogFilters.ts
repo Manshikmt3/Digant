@@ -1,5 +1,5 @@
 // MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
-// Satellite category filters & probability formatting ported from OURE (no mock entries).
+// Satellite category filters & probability formatting ported from DIGANT (no mock entries).
 
 export interface CategoryFilter {
   id: string;

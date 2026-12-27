@@ -824,7 +824,7 @@ export default function HpcResultsDashboard() {
     );
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = "oure-hpc-results-comparison.csv";
+    anchor.download = "digant-hpc-results-comparison.csv";
     anchor.click();
     URL.revokeObjectURL(url);
   }

@@ -9,7 +9,7 @@ from datetime import datetime
 
 import numpy as np
 
-from oure.core.models import StateVector
+from digant.core.models import StateVector
 
 
 class BasePropagator(ABC):

@@ -5,8 +5,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from oure.core.exceptions import BPlaneError
-from oure.core.models import BPlaneProjection, ConjunctionEvent
+from digant.core.exceptions import BPlaneError
+from digant.core.models import BPlaneProjection, ConjunctionEvent
 
 
 class BPlaneProjector:

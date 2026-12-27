@@ -1,5 +1,5 @@
 """
-OURE CLI - Analyze Command
+DIGANT CLI - Analyze Command
 ==========================
 """
 
@@ -17,10 +17,10 @@ from rich.progress import (
     TextColumn,
 )
 
-from oure.conjunction.assessor import ConjunctionAssessor
-from oure.core.models import RiskResult
-from oure.physics.factory import PropagatorFactory
-from oure.risk.calculator import RiskCalculator
+from digant.conjunction.assessor import ConjunctionAssessor
+from digant.core.models import RiskResult
+from digant.physics.factory import PropagatorFactory
+from digant.risk.calculator import RiskCalculator
 
 from .main import OUREContext, cli
 from .utils import (
@@ -126,7 +126,7 @@ def analyze(
     """
     Run full conjunction assessment and Pc calculation pipeline.
     """
-    oure_ctx: OUREContext = ctx.obj
+    digant_ctx: OUREContext = ctx.obj
     UI.header(
         "Risk Analysis Pipeline", f"Screening primary {primary} against secondaries"
     )
@@ -158,9 +158,9 @@ def analyze(
     ) as progress:
         task1 = progress.add_task("[cyan]Fetching data...", total=3)
         try:
-            records = {r.sat_id: r for r in oure_ctx.tle_fetcher.fetch(sat_ids=all_ids)}
+            records = {r.sat_id: r for r in digant_ctx.tle_fetcher.fetch(sat_ids=all_ids)}
             progress.update(task1, advance=1)
-            flux = oure_ctx.flux_fetcher.get_current_f107()
+            flux = digant_ctx.flux_fetcher.get_current_f107()
             progress.update(task1, advance=1)
             if primary not in records:
                 UI.error(f"Primary {primary} not found in catalog.")

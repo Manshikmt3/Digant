@@ -5,14 +5,14 @@ from __future__ import annotations
 
 import logging
 
-from oure.core.constants import SOLAR_FLUX_MEAN_SFU
-from oure.core.models import TLERecord
+from digant.core.constants import SOLAR_FLUX_MEAN_SFU
+from digant.core.models import TLERecord
 
 from .base import BasePropagator
 from .numerical import NumericalPropagator
 from .sgp4_propagator import SGP4Propagator
 
-logger = logging.getLogger("oure.physics.factory")
+logger = logging.getLogger("digant.physics.factory")
 
 
 class PropagatorFactory:

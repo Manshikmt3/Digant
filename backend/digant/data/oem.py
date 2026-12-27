@@ -8,14 +8,14 @@ Exports sequences of StateVectors to the industry standard CCSDS OEM KVN format.
 from datetime import UTC, datetime
 from typing import List
 
-from oure.core.models import StateVector
+from digant.core.models import StateVector
 
 
 class OEMWriter:
     """Writes ephemeris data to CCSDS OEM format."""
 
     @staticmethod
-    def write(states: List[StateVector], originator: str = "OURE") -> str:
+    def write(states: List[StateVector], originator: str = "DIGANT") -> str:
         if not states:
             raise ValueError("State vector list is empty.")
 

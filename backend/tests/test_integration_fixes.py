@@ -11,15 +11,15 @@ import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
-from oure.api.main import app
-from oure.conjunction.assessor import ConjunctionAssessor
-from oure.conjunction.tca_finder import TCARefinementEngine
-from oure.core.config import settings
-from oure.core.exceptions import DataFetchError
-from oure.core.models import StateVector, TLERecord
-from oure.data.cache import CacheManager
-from oure.data.scheduler import is_refresh_due, run_scheduled_sync
-from oure.data.spacetrack import SpaceTrackFetcher, seed_from_snapshot_if_empty
+from digant.api.main import app
+from digant.conjunction.assessor import ConjunctionAssessor
+from digant.conjunction.tca_finder import TCARefinementEngine
+from digant.core.config import settings
+from digant.core.exceptions import DataFetchError
+from digant.core.models import StateVector, TLERecord
+from digant.data.cache import CacheManager
+from digant.data.scheduler import is_refresh_due, run_scheduled_sync
+from digant.data.spacetrack import SpaceTrackFetcher, seed_from_snapshot_if_empty
 
 
 class _FastCrossingPropagator:
@@ -119,7 +119,7 @@ def test_scheduler_72h_freshness_and_atomic_fallback(tmp_path: Path):
     assert res_skip["action"] == "skipped_fresh"
 
     # Simulate failed refresh when due -> old real records remain intact & retry scheduled
-    with patch("oure.data.scheduler.SpaceTrackFetcher.fetch", side_effect=DataFetchError("network down")):
+    with patch("digant.data.scheduler.SpaceTrackFetcher.fetch", side_effect=DataFetchError("network down")):
         res_fail = run_scheduled_sync(cache=cache, force=True, recompute_conjunctions=False)
     assert res_fail["action"] == "retry_scheduled"
     assert cache.count_tles() == len(seeded)

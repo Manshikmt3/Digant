@@ -1,6 +1,6 @@
 # MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
 """
-OURE Data Ingestion Layer - Space-Track.org TLE Fetcher
+DIGANT Data Ingestion Layer - Space-Track.org TLE Fetcher
 =======================================================
 Real Space-Track GP fetching with validation and stale real-data fallback.
 Never generates fake or mock TLEs.
@@ -25,14 +25,14 @@ from tenacity import (
     wait_exponential,
 )
 
-from oure.core.exceptions import DataFetchError, SpaceTrackAuthError
-from oure.core.models import TLERecord
-from oure.data.schemas import TLERecordSchema
+from digant.core.exceptions import DataFetchError, SpaceTrackAuthError
+from digant.core.models import TLERecord
+from digant.data.schemas import TLERecordSchema
 
 from .base import BaseDataFetcher
 from .cache import CacheManager
 
-logger = logging.getLogger("oure.data.spacetrack")
+logger = logging.getLogger("digant.data.spacetrack")
 
 _RETRY_POLICY = retry(
     stop=stop_after_attempt(3),
@@ -139,7 +139,7 @@ def parse_3le_text(
             source=source,
         )
         # Also normalize sat_id carefully: keep 5-char padded or unpadded?
-        # Wait: existing OURE uses unpadded NORAD_CAT_ID ("25544") while 00694 -> "00694" or "694".
+        # Wait: existing DIGANT uses unpadded NORAD_CAT_ID ("25544") while 00694 -> "00694" or "694".
         # Let's preserve exact 5-char NORAD ID from TLE when needed, or match SpaceTrack integer string!
         # Space-Track returns "25544" or "694". Let's use `id1.lstrip("0") or "0"` if all digits else `id1`.
         mu = 398600.4418

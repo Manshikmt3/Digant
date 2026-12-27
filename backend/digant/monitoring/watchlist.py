@@ -5,15 +5,15 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Literal
 
-from oure.conjunction.assessor import ConjunctionAssessor
-from oure.core.config import settings
-from oure.core.models import ConjunctionEvent
-from oure.core.utils import default_covariance, tle_to_initial_state
-from oure.data.cache import CacheManager
-from oure.data.noaa import NOAASolarFluxFetcher
-from oure.data.spacetrack import SpaceTrackFetcher
-from oure.physics.factory import PropagatorFactory
-from oure.risk.calculator import RiskCalculator
+from digant.conjunction.assessor import ConjunctionAssessor
+from digant.core.config import settings
+from digant.core.models import ConjunctionEvent
+from digant.core.utils import default_covariance, tle_to_initial_state
+from digant.data.cache import CacheManager
+from digant.data.noaa import NOAASolarFluxFetcher
+from digant.data.spacetrack import SpaceTrackFetcher
+from digant.physics.factory import PropagatorFactory
+from digant.risk.calculator import RiskCalculator
 
 
 @dataclass

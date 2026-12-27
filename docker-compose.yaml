@@ -1,4 +1,4 @@
-# Multi-service Docker stack for दिगंत (digant) + OURE Backend + Monitoring
+# Multi-service Docker stack for दिगंत (digant) + DIGANT Backend + Monitoring
 # Run: docker compose up --build -d
 
 services:
@@ -8,17 +8,17 @@ services:
 
   api:
     build: ./backend
-    command: uvicorn oure.api.main:app --host 0.0.0.0 --port 8000
+    command: uvicorn digant.api.main:app --host 0.0.0.0 --port 8000
     environment:
       - SPACETRACK_USER=${SPACETRACK_USER}
       - SPACETRACK_PASS=${SPACETRACK_PASS}
-      - OURE_API_KEY=${OURE_API_KEY}
+      - DIGANT_API_KEY=${DIGANT_API_KEY}
       - CELERY_BROKER_URL=redis://redis:6379/0
-      - OURE_SYNC_INTERVAL_HOURS=${OURE_SYNC_INTERVAL_HOURS:-72}
-      - OURE_SYNC_CHECK_INTERVAL_HOURS=${OURE_SYNC_CHECK_INTERVAL_HOURS:-24}
-      - OURE_DB_PATH=/data/cache.db
+      - DIGANT_SYNC_INTERVAL_HOURS=${DIGANT_SYNC_INTERVAL_HOURS:-72}
+      - DIGANT_SYNC_CHECK_INTERVAL_HOURS=${DIGANT_SYNC_CHECK_INTERVAL_HOURS:-24}
+      - DIGANT_DB_PATH=/data/cache.db
     volumes:
-      - oure_data:/data
+      - digant_data:/data
     depends_on:
       - redis
     ports:
@@ -27,29 +27,29 @@ services:
 
   worker:
     build: ./backend
-    command: celery -A oure.api.celery_app worker --loglevel=info
+    command: celery -A digant.api.celery_app worker --loglevel=info
     environment:
       - SPACETRACK_USER=${SPACETRACK_USER}
       - SPACETRACK_PASS=${SPACETRACK_PASS}
       - CELERY_BROKER_URL=redis://redis:6379/0
-      - OURE_DB_PATH=/data/cache.db
+      - DIGANT_DB_PATH=/data/cache.db
     volumes:
-      - oure_data:/data
+      - digant_data:/data
     depends_on:
       - redis
     restart: unless-stopped
 
   celery-beat:
     build: ./backend
-    command: celery -A oure.api.celery_app beat --loglevel=info
+    command: celery -A digant.api.celery_app beat --loglevel=info
     environment:
       - SPACETRACK_USER=${SPACETRACK_USER}
       - SPACETRACK_PASS=${SPACETRACK_PASS}
       - CELERY_BROKER_URL=redis://redis:6379/0
-      - OURE_WATCHLIST_ASSETS=${OURE_WATCHLIST_ASSETS:-25544}
-      - OURE_DB_PATH=/data/cache.db
+      - DIGANT_WATCHLIST_ASSETS=${DIGANT_WATCHLIST_ASSETS:-25544}
+      - DIGANT_DB_PATH=/data/cache.db
     volumes:
-      - oure_data:/data
+      - digant_data:/data
     depends_on:
       - redis
     restart: unless-stopped
@@ -74,4 +74,4 @@ services:
     restart: unless-stopped
 
 volumes:
-  oure_data:
+  digant_data:

@@ -14,7 +14,8 @@ import { COLLISION_CONFIG } from "../collision/config.js";
 import { runSequentialCollisionDetection } from "../collision/sequential.js";
 import { ParallelCollisionEngine } from "../collision/parallel.js";
 import { compareCollisionResults } from "../collision/verify.js";
-import OureToolsDrawerContent from "../../components/OureToolsDrawerContent";
+import DigantToolsDrawerContent from "../../components/DigantToolsDrawerContent";
+import AbbreviationsList from "../../components/AbbreviationsList";
 
 /**
  * Collisions & HPC Benchmark Panel
@@ -318,7 +319,7 @@ export default function CollisionPanel({
         </div>
 
         {panelTab !== "live" ? (
-          <OureToolsDrawerContent
+          <DigantToolsDrawerContent
             mode={panelTab}
             tles={tles}
             primaryNoradId={primaryNoradId}
@@ -859,6 +860,9 @@ export default function CollisionPanel({
             </div>
         </>
         )}
+        <div className="mt-4">
+          <AbbreviationsList compact />
+        </div>
       </div>
     </div>
   );

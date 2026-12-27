@@ -1,6 +1,6 @@
 import json
 
-from oure.data.cdm_parser import CDMParser
+from digant.data.cdm_parser import CDMParser
 
 
 def test_cdm_parser(tmp_path):

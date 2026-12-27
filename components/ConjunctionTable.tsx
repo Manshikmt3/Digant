@@ -122,7 +122,7 @@ export default function ConjunctionTable({
                 Closest current approaches
               </h2>
               <p className="text-xs text-slate-400">
-                Run live screening above to detect close pairs within your configured range.
+                Shows distance now. Run live screening above to detect close pairs within your configured range.
               </p>
             </div>
           </div>
@@ -144,7 +144,7 @@ export default function ConjunctionTable({
               Closest current approaches
             </h2>
             <p className="text-[11px] text-slate-400">
-              Demonstration thresholds: High ≤ {thresholds.criticalKm} km · Medium ≤{" "}
+              Shows distance now · Demonstration thresholds: High ≤ {thresholds.criticalKm} km · Medium ≤{" "}
               {thresholds.warningKm} km · Low &gt; {thresholds.warningKm} km
             </p>
           </div>

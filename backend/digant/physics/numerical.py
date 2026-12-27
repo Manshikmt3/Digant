@@ -10,10 +10,10 @@ from typing import cast
 import numpy as np
 from scipy.integrate import solve_ivp
 
-from oure.core import constants
-from oure.core.exceptions import PropagationError
-from oure.core.metrics import MetricsManager
-from oure.core.models import StateVector
+from digant.core import constants
+from digant.core.exceptions import PropagationError
+from digant.core.metrics import MetricsManager
+from digant.core.models import StateVector
 
 from .atmosphere import AtmosphericModel
 from .base import BasePropagator

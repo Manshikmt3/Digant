@@ -5,9 +5,9 @@ from unittest.mock import MagicMock, patch
 import pytest
 from click.testing import CliRunner
 
-from oure.cli.cmd_fetch import _approx_altitude, _save_tles_to_json
-from oure.cli.main import cli
-from oure.core.models import TLERecord
+from digant.cli.cmd_fetch import _approx_altitude, _save_tles_to_json
+from digant.cli.main import cli
+from digant.core.models import TLERecord
 
 
 @pytest.fixture
@@ -38,7 +38,7 @@ def test_save_tles_to_json(tmp_path):
     assert data[0]["name"] == "NAME"
 
 
-@patch("oure.cli.main.OUREContext")
+@patch("digant.cli.main.OUREContext")
 def test_fetch_happy_path(mock_ctx_class, runner, tmp_path):
     mock_ctx = MagicMock()
     mock_ctx_class.return_value = mock_ctx
@@ -81,7 +81,7 @@ def test_fetch_happy_path(mock_ctx_class, runner, tmp_path):
     assert out_file.exists()
 
 
-@patch("oure.cli.main.OUREContext")
+@patch("digant.cli.main.OUREContext")
 def test_fetch_all_leo(mock_ctx_class, runner):
     mock_ctx = MagicMock()
     mock_ctx_class.return_value = mock_ctx
@@ -100,7 +100,7 @@ def test_fetch_all_leo(mock_ctx_class, runner):
     assert "Fetching all LEO catalog objects" in result.output
 
 
-@patch("oure.cli.main.OUREContext")
+@patch("digant.cli.main.OUREContext")
 def test_fetch_no_args(mock_ctx_class, runner):
     mock_ctx = MagicMock()
     mock_ctx_class.return_value = mock_ctx
@@ -115,7 +115,7 @@ def test_fetch_no_args(mock_ctx_class, runner):
     assert "No satellites specified" in result.output
 
 
-@patch("oure.cli.main.OUREContext")
+@patch("digant.cli.main.OUREContext")
 def test_fetch_error(mock_ctx_class, runner):
     mock_ctx = MagicMock()
     mock_ctx_class.return_value = mock_ctx

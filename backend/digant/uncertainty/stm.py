@@ -9,10 +9,10 @@ from typing import Any, cast
 import numpy as np
 from scipy.linalg import expm
 
-from oure.core import constants
-from oure.core.models import StateVector
+from digant.core import constants
+from digant.core.models import StateVector
 
-logger = logging.getLogger("oure.uncertainty.stm")
+logger = logging.getLogger("digant.uncertainty.stm")
 
 
 class STMCalculator:
@@ -69,7 +69,7 @@ class STMCalculator:
         return cast(np.ndarray, expm(a_matrix * dt))
 
     def _numerical_stm(self, state: StateVector, dt: float) -> np.ndarray:
-        from oure.physics.numerical import NumericalPropagator
+        from digant.physics.numerical import NumericalPropagator
 
         if self._prop is None:
             self._prop = NumericalPropagator()

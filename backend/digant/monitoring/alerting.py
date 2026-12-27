@@ -6,21 +6,21 @@ import logging
 import urllib.request
 from typing import Any
 
-from oure.monitoring.watchlist import WatchlistAlert
+from digant.monitoring.watchlist import WatchlistAlert
 
 
 class AlertDispatcher:
     def __init__(self, webhook_url: str | None = None) -> None:
         self.webhook_url = webhook_url
-        self.logger = logging.getLogger("oure.alerting")
+        self.logger = logging.getLogger("digant.alerting")
 
     def dispatch(self, alert: WatchlistAlert) -> None:
         if alert.alert_level == "ACTION":
-            text = "OURE ALERT: ACTION REQUIRED"
+            text = "DIGANT ALERT: ACTION REQUIRED"
         elif alert.alert_level == "MONITOR":
-            text = "OURE ALERT: MONITOR REQUIRED"
+            text = "DIGANT ALERT: MONITOR REQUIRED"
         else:
-            text = "OURE ALERT: NOMINAL"
+            text = "DIGANT ALERT: NOMINAL"
 
         payload: dict[str, Any] = {
             "text": text,

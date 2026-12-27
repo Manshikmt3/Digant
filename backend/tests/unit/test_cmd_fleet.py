@@ -7,9 +7,9 @@ import numpy as np
 import pytest
 from click.testing import CliRunner
 
-from oure.cli.cmd_fleet import _screen_single_primary
-from oure.cli.main import cli
-from oure.core.models import RiskResult, TLERecord
+from digant.cli.cmd_fleet import _screen_single_primary
+from digant.cli.main import cli
+from digant.core.models import RiskResult, TLERecord
 
 
 @pytest.fixture
@@ -20,11 +20,11 @@ def runner():
 def test_screen_single_primary_happy_path(sample_tle):
     # Mock everything to just test the flow
     with (
-        patch("oure.cli.cmd_fleet._tle_to_initial_state"),
-        patch("oure.cli.cmd_fleet.PropagatorFactory.build"),
-        patch("oure.cli.cmd_fleet._default_covariance"),
-        patch("oure.cli.cmd_fleet.ConjunctionAssessor") as mock_assessor_cls,
-        patch("oure.cli.cmd_fleet.RiskCalculator") as mock_calc_cls,
+        patch("digant.cli.cmd_fleet._tle_to_initial_state"),
+        patch("digant.cli.cmd_fleet.PropagatorFactory.build"),
+        patch("digant.cli.cmd_fleet._default_covariance"),
+        patch("digant.cli.cmd_fleet.ConjunctionAssessor") as mock_assessor_cls,
+        patch("digant.cli.cmd_fleet.RiskCalculator") as mock_calc_cls,
     ):
         mock_assessor = MagicMock()
         mock_assessor_cls.return_value = mock_assessor
@@ -54,7 +54,7 @@ def test_screen_single_primary_happy_path(sample_tle):
 
 def test_screen_single_primary_exception(sample_tle):
     with patch(
-        "oure.cli.cmd_fleet._tle_to_initial_state", side_effect=Exception("error")
+        "digant.cli.cmd_fleet._tle_to_initial_state", side_effect=Exception("error")
     ):
         records = {"123": sample_tle}
         results = _screen_single_primary(
@@ -63,11 +63,11 @@ def test_screen_single_primary_exception(sample_tle):
         assert results == []
 
 
-@patch("oure.cli.main.OUREContext")
+@patch("digant.cli.main.OUREContext")
 @patch(
-    "oure.cli.cmd_fleet.ProcessPoolExecutor", new=concurrent.futures.ThreadPoolExecutor
+    "digant.cli.cmd_fleet.ProcessPoolExecutor", new=concurrent.futures.ThreadPoolExecutor
 )
-@patch("oure.cli.cmd_fleet._screen_single_primary")
+@patch("digant.cli.cmd_fleet._screen_single_primary")
 def test_analyze_fleet_happy_path(
     mock_screen, mock_ctx_class, runner, tmp_path, sample_tle
 ):
@@ -126,7 +126,7 @@ def test_analyze_fleet_happy_path(
     assert output_file.exists()
 
 
-@patch("oure.cli.main.OUREContext")
+@patch("digant.cli.main.OUREContext")
 def test_analyze_fleet_file_error(mock_ctx_class, runner, tmp_path):
     # Pass non-existent files
     primaries_file = tmp_path / "nonexistent.json"
@@ -149,7 +149,7 @@ def test_analyze_fleet_file_error(mock_ctx_class, runner, tmp_path):
     assert "does not exist" in result.output.lower()
 
 
-@patch("oure.cli.main.OUREContext")
+@patch("digant.cli.main.OUREContext")
 def test_analyze_fleet_json_error(mock_ctx_class, runner, tmp_path):
     # Existent files but bad JSON
     primaries_file = tmp_path / "primaries.json"
@@ -176,7 +176,7 @@ def test_analyze_fleet_json_error(mock_ctx_class, runner, tmp_path):
     assert "Failed to read fleet files" in result.output
 
 
-@patch("oure.cli.main.OUREContext")
+@patch("digant.cli.main.OUREContext")
 def test_analyze_fleet_fetch_error(mock_ctx_class, runner, tmp_path):
     mock_ctx = MagicMock()
     mock_ctx_class.return_value = mock_ctx
@@ -206,11 +206,11 @@ def test_analyze_fleet_fetch_error(mock_ctx_class, runner, tmp_path):
     assert "Data fetch failed: network error" in result.output
 
 
-@patch("oure.cli.main.OUREContext")
+@patch("digant.cli.main.OUREContext")
 @patch(
-    "oure.cli.cmd_fleet.ProcessPoolExecutor", new=concurrent.futures.ThreadPoolExecutor
+    "digant.cli.cmd_fleet.ProcessPoolExecutor", new=concurrent.futures.ThreadPoolExecutor
 )
-@patch("oure.cli.cmd_fleet._screen_single_primary")
+@patch("digant.cli.cmd_fleet._screen_single_primary")
 def test_analyze_fleet_no_results(mock_screen, mock_ctx_class, runner, tmp_path):
     mock_ctx = MagicMock()
     mock_ctx_class.return_value = mock_ctx

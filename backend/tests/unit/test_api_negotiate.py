@@ -4,8 +4,8 @@ from datetime import UTC, datetime
 import pytest
 from fastapi.testclient import TestClient
 
-from oure.api.main import app
-from oure.api.middleware import require_api_key
+from digant.api.main import app
+from digant.api.middleware import require_api_key
 
 
 @pytest.fixture

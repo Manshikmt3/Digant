@@ -1,4 +1,4 @@
-from oure.physics.sgp4_propagator import SGP4Propagator
+from digant.physics.sgp4_propagator import SGP4Propagator
 
 
 def test_base_propagate_sequence(sample_tle, dummy_state):

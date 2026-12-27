@@ -78,7 +78,7 @@ const binary = path.join(
   "build",
   process.platform === "win32" ? "hpc-benchmark.exe" : "hpc-benchmark"
 );
-const tempDirectory = mkdtempSync(path.join(os.tmpdir(), "oure-hpc-reference-"));
+const tempDirectory = mkdtempSync(path.join(os.tmpdir(), "digant-hpc-reference-"));
 const referencePath = path.join(tempDirectory, "satellite-js-reference.csv");
 writeJavaScriptReference(options.tle, count, options.epoch, referencePath);
 

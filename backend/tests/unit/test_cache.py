@@ -2,8 +2,8 @@ import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from oure.core.models import TLERecord
-from oure.data.cache import CacheManager
+from digant.core.models import TLERecord
+from digant.data.cache import CacheManager
 
 
 def test_cache_manager_init(db_path: Path, cache_manager: CacheManager):

@@ -4,7 +4,7 @@
 import numpy as np
 from scipy.stats import chi2
 
-from oure.core.models import CovarianceMatrix
+from digant.core.models import CovarianceMatrix
 
 
 class SchmidtKalmanFilter:

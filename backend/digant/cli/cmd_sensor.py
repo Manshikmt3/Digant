@@ -1,5 +1,5 @@
 """
-OURE CLI - Task Sensor Command (Kalman Filter Update)
+DIGANT CLI - Task Sensor Command (Kalman Filter Update)
 =====================================================
 """
 
@@ -10,10 +10,10 @@ import numpy as np
 from rich.panel import Panel
 from rich.table import Table
 
-from oure.conjunction.tca_finder import TCARefinementEngine
-from oure.physics.numerical import NumericalPropagator
-from oure.risk.calculator import RiskCalculator
-from oure.uncertainty.sensor import SensorTaskingSimulator
+from digant.conjunction.tca_finder import TCARefinementEngine
+from digant.physics.numerical import NumericalPropagator
+from digant.risk.calculator import RiskCalculator
+from digant.uncertainty.sensor import SensorTaskingSimulator
 
 from .main import OUREContext, cli
 from .utils import UI, _default_covariance, _tle_to_initial_state, console
@@ -38,7 +38,7 @@ def task_sensor(
     """
     Simulate purchasing a new radar observation to reduce uncertainty and update Pc.
     """
-    oure_ctx: OUREContext = ctx.obj
+    digant_ctx: OUREContext = ctx.obj
     UI.header(
         "Sensor Tasking Simulator", "Collapsing covariance via commercial radar updates"
     )
@@ -46,9 +46,9 @@ def task_sensor(
     with console.status("[bold cyan]Fetching current orbital data..."):
         records = {
             r.sat_id: r
-            for r in oure_ctx.tle_fetcher.fetch(sat_ids=[primary, secondary])
+            for r in digant_ctx.tle_fetcher.fetch(sat_ids=[primary, secondary])
         }
-        flux = oure_ctx.flux_fetcher.get_current_f107()
+        flux = digant_ctx.flux_fetcher.get_current_f107()
 
     if primary not in records or secondary not in records:
         UI.error(f"Satellite data missing for {primary} or {secondary}.")
@@ -63,7 +63,7 @@ def task_sensor(
     # Create stale covariance by inflating position uncertainty without mutating in-place
     stale_matrix = s_cov_orig.matrix.copy()
     stale_matrix[:3, :3] = np.eye(3) * 25.0  # 25 km^2 = 5km sigma
-    from oure.core.models import CovarianceMatrix
+    from digant.core.models import CovarianceMatrix
 
     s_cov_stale = CovarianceMatrix(
         matrix=stale_matrix, epoch=s_cov_orig.epoch, sat_id=s_cov_orig.sat_id
@@ -92,7 +92,7 @@ def task_sensor(
     risk_calc = RiskCalculator()
 
     # 1. Baseline Risk (with Stale Covariance)
-    from oure.core.models import ConjunctionEvent
+    from digant.core.models import ConjunctionEvent
 
     event_baseline = ConjunctionEvent(
         primary_id=primary,

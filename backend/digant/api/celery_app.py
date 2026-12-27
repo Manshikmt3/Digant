@@ -1,5 +1,5 @@
 # MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
-"""OURE Celery application with daily 72-hour freshness check."""
+"""DIGANT Celery application with daily 72-hour freshness check."""
 
 import os
 
@@ -8,7 +8,7 @@ from celery import Celery
 redis_url = os.getenv("CELERY_BROKER_URL", "redis://localhost:6379/0")
 
 celery_app = Celery(
-    "oure_tasks", broker=redis_url, backend=redis_url, include=["oure.api.tasks"]
+    "digant_tasks", broker=redis_url, backend=redis_url, include=["digant.api.tasks"]
 )
 
 celery_app.conf.update(
@@ -20,11 +20,11 @@ celery_app.conf.update(
     task_track_started=True,
     beat_schedule={
         "check-tle-freshness-daily": {
-            "task": "oure.api.tasks.scheduled_sync_task",
+            "task": "digant.api.tasks.scheduled_sync_task",
             "schedule": 86400.0,  # once per day; only downloads if data >= 72h old
         },
         "run-watchlist-screening-every-5-minutes": {
-            "task": "oure.api.tasks.watchlist_screening_task",
+            "task": "digant.api.tasks.watchlist_screening_task",
             "schedule": 300.0,
         },
     },

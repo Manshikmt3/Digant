@@ -4,8 +4,8 @@ from unittest.mock import MagicMock, patch
 import numpy as np
 import pytest
 
-from oure.core import constants
-from oure.physics.atmosphere import AtmosphereType, AtmosphericModel
+from digant.core import constants
+from digant.physics.atmosphere import AtmosphereType, AtmosphericModel
 
 
 def test_atmosphere_success_import():

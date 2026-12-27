@@ -1,5 +1,5 @@
 """
-OURE CLI - Plot Command
+DIGANT CLI - Plot Command
 =======================
 """
 
@@ -8,7 +8,7 @@ from pathlib import Path
 
 import click
 
-from oure.risk.plotter import RiskPlotter
+from digant.risk.plotter import RiskPlotter
 
 from .main import cli
 from .utils import UI

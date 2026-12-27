@@ -1,5 +1,5 @@
 """
-OURE CLI - Cache Command
+DIGANT CLI - Cache Command
 ========================
 """
 
@@ -20,8 +20,8 @@ def cache(ctx: click.Context, status: bool, clear: bool, clear_tles: bool) -> No
     """
     Manage the local SQLite data cache.
     """
-    oure_ctx: OUREContext = ctx.obj
-    db_path = oure_ctx.cache.db_path
+    digant_ctx: OUREContext = ctx.obj
+    db_path = digant_ctx.cache.db_path
     UI.header("Cache Management", f"Database: {db_path}")
 
     if not db_path.exists():

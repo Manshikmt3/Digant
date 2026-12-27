@@ -11,7 +11,7 @@ from scipy.special import gammainc
 
 from .foster import MonteCarloSampler, PcMethod
 
-logger = logging.getLogger("oure.risk.chan")
+logger = logging.getLogger("digant.risk.chan")
 
 
 class ChanPcCalculator:

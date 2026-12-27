@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "oure"
+name = "digant"
 version = "1.1.0"
 description = "Orbital Uncertainty & Risk Engine --- Integrated Backend & CLI"
 readme = "README.md"
@@ -55,7 +55,7 @@ dev = [
 ]
 
 [project.scripts]
-oure = "oure.cli.main:cli"
+digant = "digant.cli.main:cli"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]
@@ -80,4 +80,4 @@ markers = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["oure"]
+packages = ["digant"]

@@ -1,10 +1,10 @@
 #!/bin/bash
-#SBATCH --job-name=oure-sgp4-seq
+#SBATCH --job-name=digant-sgp4-seq
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --time=00:10:00
-#SBATCH --output=oure-sgp4-seq-%j.out
+#SBATCH --output=digant-sgp4-seq-%j.out
 
 set -euo pipefail
 

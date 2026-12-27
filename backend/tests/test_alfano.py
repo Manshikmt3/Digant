@@ -1,6 +1,6 @@
 import numpy as np
 
-from oure.risk.alfano import AlfanoPcCalculator
+from digant.risk.alfano import AlfanoPcCalculator
 
 
 def test_alfano_pc_max_probability():

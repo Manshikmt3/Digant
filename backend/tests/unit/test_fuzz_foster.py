@@ -3,7 +3,7 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from oure.risk.foster import FosterPcCalculator, PcMethod
+from digant.risk.foster import FosterPcCalculator, PcMethod
 
 
 @st.composite

@@ -1,7 +1,7 @@
-from oure.core.config import OUREConfig
+from digant.core.config import OUREConfig
 
 
-def test_oure_config_defaults(monkeypatch):
+def test_digant_config_defaults(monkeypatch):
     # Mock required fields in environment
     monkeypatch.setenv("SPACETRACK_USER", "test_user")
     monkeypatch.setenv("SPACETRACK_PASS", "test_pass")
@@ -12,11 +12,11 @@ def test_oure_config_defaults(monkeypatch):
     assert config.log_level == "INFO"
 
 
-def test_oure_config_env_override(monkeypatch):
+def test_digant_config_env_override(monkeypatch):
     monkeypatch.setenv("SPACETRACK_USER", "test_user")
     monkeypatch.setenv("SPACETRACK_PASS", "test_pass")
-    monkeypatch.setenv("OURE_MC_SAMPLES", "5000")
-    monkeypatch.setenv("OURE_SCREENING_DIST_KM", "10.0")
+    monkeypatch.setenv("DIGANT_MC_SAMPLES", "5000")
+    monkeypatch.setenv("DIGANT_SCREENING_DIST_KM", "10.0")
 
     config = OUREConfig()
     assert config.mc_samples == 5000

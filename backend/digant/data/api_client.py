@@ -7,7 +7,7 @@ import time
 
 import httpx
 
-logger = logging.getLogger("oure.data.api_client")
+logger = logging.getLogger("digant.data.api_client")
 
 
 async def fetch_active_tles(

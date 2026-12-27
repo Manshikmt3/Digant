@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from click.testing import CliRunner
 
-from oure.cli.main import cli
+from digant.cli.main import cli
 
 
 @pytest.fixture
@@ -21,15 +21,15 @@ def test_cli_help(runner):
     assert "shatter" in result.output
 
 
-@patch("oure.cli.main.OUREContext")
-@patch("oure.cli.utils._tle_to_initial_state")
+@patch("digant.cli.main.OUREContext")
+@patch("digant.cli.utils._tle_to_initial_state")
 def test_cli_analyze(mock_tle_state, mock_ctx_class, runner, sample_tle):
     mock_ctx = MagicMock()
     mock_ctx_class.return_value = mock_ctx
     mock_ctx.tle_fetcher.fetch.return_value = [sample_tle]
     mock_ctx.flux_fetcher.get_current_f107.return_value = 150.0
 
-    from oure.core.models import StateVector
+    from digant.core.models import StateVector
 
     mock_tle_state.return_value = StateVector(
         r=np.array([7000, 0, 0]),
@@ -55,9 +55,9 @@ def test_cli_analyze(mock_tle_state, mock_ctx_class, runner, sample_tle):
     assert result.exit_code == 0
 
 
-@patch("oure.cli.main.OUREContext")
-@patch("oure.conjunction.tca_finder.TCARefinementEngine.find_tca")
-@patch("oure.cli.utils._tle_to_initial_state")
+@patch("digant.cli.main.OUREContext")
+@patch("digant.conjunction.tca_finder.TCARefinementEngine.find_tca")
+@patch("digant.cli.utils._tle_to_initial_state")
 def test_cli_shatter(mock_tle_state, mock_tca, mock_ctx_class, runner, sample_tle):
     mock_ctx = MagicMock()
     mock_ctx_class.return_value = mock_ctx
@@ -66,7 +66,7 @@ def test_cli_shatter(mock_tle_state, mock_tca, mock_ctx_class, runner, sample_tl
     mock_ctx.tle_fetcher.fetch.return_value = [sample_tle, tle2]
     mock_ctx.flux_fetcher.get_current_f107.return_value = 150.0
 
-    from oure.core.models import StateVector
+    from digant.core.models import StateVector
 
     mock_tle_state.return_value = StateVector(
         r=np.array([7000, 0, 0]),
@@ -95,7 +95,7 @@ def test_cli_shatter(mock_tle_state, mock_tca, mock_ctx_class, runner, sample_tl
     assert result.exit_code == 0
 
 
-@patch("oure.cli.main.OUREContext")
+@patch("digant.cli.main.OUREContext")
 def test_cli_history(mock_ctx_class, runner):
     mock_ctx = MagicMock()
     mock_ctx_class.return_value = mock_ctx
@@ -126,10 +126,10 @@ def test_cli_history(mock_ctx_class, runner):
     assert result.exit_code == 0
 
 
-@patch("oure.cli.main.OUREContext")
-@patch("oure.risk.calculator.RiskCalculator.compute_pc")
-@patch("oure.conjunction.tca_finder.TCARefinementEngine.find_tca")
-@patch("oure.cli.utils._tle_to_initial_state")
+@patch("digant.cli.main.OUREContext")
+@patch("digant.risk.calculator.RiskCalculator.compute_pc")
+@patch("digant.conjunction.tca_finder.TCARefinementEngine.find_tca")
+@patch("digant.cli.utils._tle_to_initial_state")
 def test_cli_task_sensor(
     mock_tle_state, mock_tca, mock_risk, mock_ctx_class, runner, sample_tle
 ):
@@ -140,7 +140,7 @@ def test_cli_task_sensor(
     mock_ctx.tle_fetcher.fetch.return_value = [sample_tle, tle2]
     mock_ctx.flux_fetcher.get_current_f107.return_value = 150.0
 
-    from oure.core.models import StateVector
+    from digant.core.models import StateVector
 
     mock_tle_state.return_value = StateVector(
         r=np.array([7000, 0, 0]),
@@ -173,10 +173,10 @@ def test_cli_task_sensor(
     assert result.exit_code == 0
 
 
-@patch("oure.cli.main.OUREContext")
-@patch("oure.risk.calculator.RiskCalculator.compute_pc")
-@patch("oure.conjunction.tca_finder.TCARefinementEngine.find_tca")
-@patch("oure.cli.utils._tle_to_initial_state")
+@patch("digant.cli.main.OUREContext")
+@patch("digant.risk.calculator.RiskCalculator.compute_pc")
+@patch("digant.conjunction.tca_finder.TCARefinementEngine.find_tca")
+@patch("digant.cli.utils._tle_to_initial_state")
 def test_cli_avoid(
     mock_tle_state, mock_tca, mock_risk, mock_ctx_class, runner, sample_tle
 ):
@@ -187,7 +187,7 @@ def test_cli_avoid(
     mock_ctx.tle_fetcher.fetch.return_value = [sample_tle, tle2]
     mock_ctx.flux_fetcher.get_current_f107.return_value = 150.0
 
-    from oure.core.models import StateVector
+    from digant.core.models import StateVector
 
     mock_tle_state.return_value = StateVector(
         r=np.array([7000, 0, 0]),
@@ -222,8 +222,8 @@ def test_cli_avoid(
     assert result.exit_code == 0
 
 
-@patch("oure.cli.main.OUREContext")
-@patch("oure.cli.utils._tle_to_initial_state")
+@patch("digant.cli.main.OUREContext")
+@patch("digant.cli.utils._tle_to_initial_state")
 def test_cli_fleet(mock_tle_state, mock_ctx_class, runner, sample_tle, tmp_path):
     mock_ctx = MagicMock()
     mock_ctx_class.return_value = mock_ctx
@@ -232,7 +232,7 @@ def test_cli_fleet(mock_tle_state, mock_ctx_class, runner, sample_tle, tmp_path)
     mock_ctx.tle_fetcher.fetch.return_value = [sample_tle, tle2]
     mock_ctx.flux_fetcher.get_current_f107.return_value = 150.0
 
-    from oure.core.models import StateVector
+    from digant.core.models import StateVector
 
     mock_tle_state.return_value = StateVector(
         r=np.array([7000, 0, 0]),
@@ -265,8 +265,8 @@ def test_cli_fleet(mock_tle_state, mock_ctx_class, runner, sample_tle, tmp_path)
     assert result.exit_code == 0
 
 
-@patch("oure.cli.main.OUREContext")
-@patch("oure.cli.cmd_analyze.analyze")
+@patch("digant.cli.main.OUREContext")
+@patch("digant.cli.cmd_analyze.analyze")
 @patch("time.sleep", return_value=None)
 def test_cli_monitor(mock_sleep, mock_analyze, mock_ctx_class, runner, tmp_path):
     mock_ctx = MagicMock()
@@ -306,7 +306,7 @@ def test_cli_monitor(mock_sleep, mock_analyze, mock_ctx_class, runner, tmp_path)
     assert result.exit_code == 0
 
 
-@patch("oure.cli.main.OUREContext")
+@patch("digant.cli.main.OUREContext")
 def test_cli_assess_cdm(mock_ctx_class, runner, tmp_path):
     cdm_data = {
         "body": {

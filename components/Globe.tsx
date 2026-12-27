@@ -1128,16 +1128,6 @@ export default function Globe({
           warningLevel={warningLevel}
         />
 
-        {/* ── Exact SGP4 Orbit Paths for Conjunction Satellites ── */}
-        <ConjunctionOrbits
-          tles={tles}
-          pair={pair}
-          collisionEvents={collisionEvents}
-          visibleRisks={visibleRisks}
-          simTimeRef={simTimeRef}
-          snapshotSimTimeRef={snapshotSimTimeRef}
-        />
-
         {/* ── Camera Focus Controller ── */}
         <CameraFocusController
           positionsRef={positionsRef}

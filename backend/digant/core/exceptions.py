@@ -1,5 +1,5 @@
 # MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
-"""All OURE custom exceptions in one place."""
+"""All DIGANT custom exceptions in one place."""
 
 
 class OUREBaseError(Exception):

@@ -3,11 +3,11 @@ from datetime import UTC, datetime, timedelta
 import numpy as np
 import pytest
 
-from oure.core.logging_config import configure_logging
-from oure.core.models import StateVector
-from oure.physics.breakup import BreakupModel
-from oure.physics.maneuver import Maneuver, ManeuverPropagator
-from oure.physics.numerical import NumericalPropagator
+from digant.core.logging_config import configure_logging
+from digant.core.models import StateVector
+from digant.physics.breakup import BreakupModel
+from digant.physics.maneuver import Maneuver, ManeuverPropagator
+from digant.physics.numerical import NumericalPropagator
 
 
 def test_numerical_propagator_impact():
@@ -19,7 +19,7 @@ def test_numerical_propagator_impact():
         epoch=datetime.now(UTC),
         sat_id="impact",
     )
-    from oure.core.exceptions import PropagationError
+    from digant.core.exceptions import PropagationError
 
     # Catch any propagation error (could be solver failure or impact check)
     with pytest.raises(PropagationError):

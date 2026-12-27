@@ -28,6 +28,7 @@ import AppHeader from "@/components/AppHeader";
 import ConjunctionTable from "@/components/ConjunctionTable";
 import SatelliteInspector from "@/components/SatelliteInspector";
 import HighRiskForecastTable, { type HighRiskRow } from "@/components/HighRiskForecastTable";
+import AbbreviationsList from "@/components/AbbreviationsList";
 import type { CollisionEventVisual } from "@/components/Globe";
 
 const CollisionPanel = dynamic(() => import("@/src/ui/collisionPanel"), {
@@ -99,10 +100,10 @@ export default function RadarPage() {
   const loadOureStatusAndForecast = useCallback(() => {
     setForecastLoading(true);
     Promise.all([
-      fetch("/api/oure/catalog/status", { cache: "no-store" })
+      fetch("/api/digant/catalog/status", { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null),
-      fetch("/api/oure/conjunctions/high-risk", { cache: "no-store" })
+      fetch("/api/digant/conjunctions/high-risk", { cache: "no-store" })
         .then(async (r) => {
           if (!r.ok) {
             const d = await r.json().catch(() => null);
@@ -121,7 +122,7 @@ export default function RadarPage() {
         setForecastError(
           err instanceof Error
             ? err.message
-            : "OURE backend is not running. Start it to view 72-hour Pc forecasts."
+            : "DIGANT backend is not running. Start it to view 72-hour Pc forecasts."
         );
       })
       .finally(() => {
@@ -635,7 +636,7 @@ export default function RadarPage() {
                   )}
                   {syncStatus?.last_updated && (
                     <span className={syncStatus.is_stale ? "text-amber-300" : "text-slate-400"}>
-                      · Last updated: {new Date(syncStatus.last_updated).toISOString().slice(0, 16).replace("T", " ")} UTC
+                      · Space-Track &amp; NOAA updated: {new Date(syncStatus.last_updated).toISOString().slice(0, 16).replace("T", " ")} UTC
                       {syncStatus.is_stale ? " (stale)" : ""}
                     </span>
                   )}
@@ -720,6 +721,7 @@ export default function RadarPage() {
               setCollisionPanelOpen(true);
             }}
           />
+          <AbbreviationsList />
         </section>
       </main>
 

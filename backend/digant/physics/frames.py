@@ -3,7 +3,7 @@
 
 import numpy as np
 
-from oure.core import constants
+from digant.core import constants
 
 
 def rv2coe_vectorized(

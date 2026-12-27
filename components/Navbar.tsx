@@ -40,7 +40,7 @@ export default function Navbar({ sidebarOpen, onToggleSidebar }: NavbarProps) {
           <div>
             <div className="flex items-center gap-2">
               <span className="font-mono text-base font-extrabold tracking-widest text-slate-100">
-                OURE
+                DIGANT
               </span>
               <span className="hidden rounded bg-cyan-950/80 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-cyan-400 ring-1 ring-cyan-500/30 sm:inline-block">
                 ORBITAL DEFENSE

@@ -64,7 +64,7 @@ def visualize_conjunction(
     )
 
     fig.update_layout(
-        title="OURE Conjunction View",
+        title="DIGANT Conjunction View",
         scene=dict(xaxis_title="X (km)", yaxis_title="Y (km)", zaxis_title="Z (km)"),
         margin=dict(l=0, r=0, b=0, t=40),
     )

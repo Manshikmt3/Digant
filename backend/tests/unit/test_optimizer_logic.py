@@ -4,14 +4,14 @@ from unittest.mock import MagicMock, patch
 import numpy as np
 import pytest
 
-from oure.core.models import (
+from digant.core.models import (
     CovarianceMatrix,
     OptimizationResult,
     RiskResult,
     StateVector,
 )
-from oure.physics.numerical import NumericalPropagator
-from oure.risk.optimizer import ManeuverOptimizer
+from digant.physics.numerical import NumericalPropagator
+from digant.risk.optimizer import ManeuverOptimizer
 
 
 @pytest.fixture
@@ -53,7 +53,7 @@ def test_maneuver_optimizer(base_states):
     mock_tca_result = (nominal_tca, nominal_miss)
 
     with patch(
-        "oure.risk.optimizer.TCARefinementEngine.find_tca",
+        "digant.risk.optimizer.TCARefinementEngine.find_tca",
         return_value=mock_tca_result,
     ):
         # Mock the risk calculator so it returns a high Pc initially,
@@ -69,7 +69,7 @@ def test_maneuver_optimizer(base_states):
             return result
 
         with patch(
-            "oure.risk.optimizer.RiskCalculator.compute_pc",
+            "digant.risk.optimizer.RiskCalculator.compute_pc",
             side_effect=mock_compute_pc,
         ):
             optimizer = ManeuverOptimizer(

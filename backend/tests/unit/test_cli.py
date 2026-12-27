@@ -3,8 +3,8 @@ from unittest.mock import MagicMock, patch
 import pytest
 from click.testing import CliRunner
 
-from oure.cli.main import cli
-from oure.cli.utils import UI
+from digant.cli.main import cli
+from digant.cli.utils import UI
 
 
 @pytest.fixture
@@ -12,7 +12,7 @@ def runner():
     return CliRunner()
 
 
-@patch("oure.cli.main.OUREContext")
+@patch("digant.cli.main.OUREContext")
 def test_fetch_no_args(mock_context_class, runner):
     mock_ctx = MagicMock()
     mock_context_class.return_value = mock_ctx
@@ -20,8 +20,8 @@ def test_fetch_no_args(mock_context_class, runner):
     mock_ctx.tle_fetcher.fetch.return_value = []
 
     with (
-        patch("oure.cli.cmd_fetch.UI", UI),
-        patch("oure.cli.cmd_fetch.console"),
+        patch("digant.cli.cmd_fetch.UI", UI),
+        patch("digant.cli.cmd_fetch.console"),
     ):
         result = runner.invoke(
             cli, ["--st-username", "u", "--st-password", "p", "fetch"]
@@ -30,7 +30,7 @@ def test_fetch_no_args(mock_context_class, runner):
 
 
 def test_cache_status(runner, tmp_path):
-    with patch("oure.cli.main.Path") as mock_path:
+    with patch("digant.cli.main.Path") as mock_path:
         mock_path.return_value = tmp_path / "test.db"
         result = runner.invoke(
             cli, ["--st-username", "u", "--st-password", "p", "cache", "--status"]
@@ -39,7 +39,7 @@ def test_cache_status(runner, tmp_path):
 
 
 def test_cache_clear(runner, tmp_path):
-    with patch("oure.cli.main.Path") as mock_path:
+    with patch("digant.cli.main.Path") as mock_path:
         mock_path.return_value = tmp_path / "test.db"
         result = runner.invoke(
             cli,
@@ -50,7 +50,7 @@ def test_cache_clear(runner, tmp_path):
 
 
 def test_cache_clear_tles(runner, tmp_path):
-    with patch("oure.cli.main.Path") as mock_path:
+    with patch("digant.cli.main.Path") as mock_path:
         mock_path.return_value = tmp_path / "test.db"
         result = runner.invoke(
             cli,
@@ -60,14 +60,14 @@ def test_cache_clear_tles(runner, tmp_path):
         assert result.exit_code == 0
 
 
-@patch("oure.data.spacetrack.SpaceTrackFetcher.fetch")
-@patch("oure.data.noaa.NOAASolarFluxFetcher.fetch")
+@patch("digant.data.spacetrack.SpaceTrackFetcher.fetch")
+@patch("digant.data.noaa.NOAASolarFluxFetcher.fetch")
 def test_fetch_all_leo(mock_noaa, mock_spacetrack, runner):
     mock_noaa.return_value = []
     mock_spacetrack.return_value = []
     with (
-        patch("oure.cli.cmd_fetch.UI", UI),
-        patch("oure.cli.cmd_fetch.console"),
+        patch("digant.cli.cmd_fetch.UI", UI),
+        patch("digant.cli.cmd_fetch.console"),
     ):
         result = runner.invoke(
             cli, ["--st-username", "u", "--st-password", "p", "fetch", "--all-leo"]

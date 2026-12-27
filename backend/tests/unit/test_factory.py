@@ -1,6 +1,6 @@
-from oure.physics.factory import PropagatorFactory
-from oure.physics.numerical import NumericalPropagator
-from oure.physics.sgp4_propagator import SGP4Propagator
+from digant.physics.factory import PropagatorFactory
+from digant.physics.numerical import NumericalPropagator
+from digant.physics.sgp4_propagator import SGP4Propagator
 
 
 def test_factory_build_all_layers(sample_tle):

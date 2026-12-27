@@ -1,5 +1,5 @@
 """
-OURE CLI - Report Command
+DIGANT CLI - Report Command
 =========================
 """
 
@@ -19,7 +19,7 @@ class RiskReportPDF(FPDF):
         self.cell(
             0,
             10,
-            "OURE - Orbital Conjunction Risk Report",
+            "DIGANT - Orbital Conjunction Risk Report",
             border=0,
             new_x=XPos.LMARGIN,
             new_y=YPos.NEXT,

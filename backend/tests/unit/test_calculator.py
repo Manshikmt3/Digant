@@ -3,9 +3,9 @@ from datetime import UTC, datetime
 import numpy as np
 import pytest
 
-from oure.core.models import ConjunctionEvent, CovarianceMatrix, StateVector
-from oure.risk.calculator import RiskCalculator
-from oure.risk.foster import PcMethod
+from digant.core.models import ConjunctionEvent, CovarianceMatrix, StateVector
+from digant.risk.calculator import RiskCalculator
+from digant.risk.foster import PcMethod
 
 
 @pytest.fixture
@@ -61,7 +61,7 @@ def test_foster_pc_known_value():
     Head-on conjunction: b=[0,0], C=diag(1,1) km^2, HBR=0.02 km.
     Analytically: Pc = 1 - exp(-HBR^2/(2*sigma^2)) ≈ 2.0e-4
     """
-    from oure.risk.foster import FosterPcCalculator
+    from digant.risk.foster import FosterPcCalculator
 
     b = np.array([0.0, 0.0])
     C = np.diag([1.0, 1.0])

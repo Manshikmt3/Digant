@@ -1,5 +1,5 @@
 """
-OURE CLI - fleet Command (Distributed "All-on-All" Screening)
+DIGANT CLI - fleet Command (Distributed "All-on-All" Screening)
 =============================================================
 """
 
@@ -17,10 +17,10 @@ from rich.progress import (
     TextColumn,
 )
 
-from oure.conjunction.assessor import ConjunctionAssessor
-from oure.core.models import RiskResult
-from oure.physics.factory import PropagatorFactory
-from oure.risk.calculator import RiskCalculator
+from digant.conjunction.assessor import ConjunctionAssessor
+from digant.core.models import RiskResult
+from digant.physics.factory import PropagatorFactory
+from digant.risk.calculator import RiskCalculator
 
 from .main import OUREContext, cli
 from .utils import (
@@ -125,7 +125,7 @@ def analyze_fleet(
     output: str,
 ) -> None:
     """Run distributed conjunction screening for an entire fleet."""
-    oure_ctx: OUREContext = ctx.obj
+    digant_ctx: OUREContext = ctx.obj
     UI.header("Fleet Screening Engine", "Distributed multi-satellite proximity search")
 
     try:
@@ -141,8 +141,8 @@ def analyze_fleet(
 
     with console.status("[bold cyan]Fetching TLE data..."):
         try:
-            records = {r.sat_id: r for r in oure_ctx.tle_fetcher.fetch(sat_ids=all_ids)}
-            flux = oure_ctx.flux_fetcher.get_current_f107()
+            records = {r.sat_id: r for r in digant_ctx.tle_fetcher.fetch(sat_ids=all_ids)}
+            flux = digant_ctx.flux_fetcher.get_current_f107()
         except Exception as e:
             UI.error(f"Data fetch failed: {e}")
             raise click.ClickException("Process terminated due to an error.") from e

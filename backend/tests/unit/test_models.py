@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 import numpy as np
 import pytest
 
-from oure.core.models import CovarianceMatrix, StateVector
+from digant.core.models import CovarianceMatrix, StateVector
 
 
 def test_state_vector_frozen():

@@ -3,8 +3,8 @@ from unittest.mock import MagicMock
 
 import numpy as np
 
-from oure.conjunction.assessor import ConjunctionAssessor
-from oure.core.models import CovarianceMatrix, StateVector
+from digant.conjunction.assessor import ConjunctionAssessor
+from digant.core.models import CovarianceMatrix, StateVector
 
 
 class MockProp:

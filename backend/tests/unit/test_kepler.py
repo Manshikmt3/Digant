@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from oure.core.exceptions import KeplerConvergenceError
-from oure.physics.kepler import solve_kepler_vectorized
+from digant.core.exceptions import KeplerConvergenceError
+from digant.physics.kepler import solve_kepler_vectorized
 
 
 def test_kepler_convergence_error():

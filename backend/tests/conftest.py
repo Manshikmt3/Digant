@@ -4,8 +4,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from oure.core.models import StateVector, TLERecord
-from oure.data.cache import CacheManager
+from digant.core.models import StateVector, TLERecord
+from digant.data.cache import CacheManager
 
 
 @pytest.fixture

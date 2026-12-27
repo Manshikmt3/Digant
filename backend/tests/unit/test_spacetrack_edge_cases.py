@@ -3,8 +3,8 @@ from unittest.mock import MagicMock, patch
 
 import httpx
 
-from oure.core.models import TLERecord
-from oure.data.spacetrack import SpaceTrackFetcher, compute_tle_quality
+from digant.core.models import TLERecord
+from digant.data.spacetrack import SpaceTrackFetcher, compute_tle_quality
 
 
 def test_compute_tle_quality_edge_cases():
@@ -99,7 +99,7 @@ def test_parse_tle_record_bad_epoch():
     assert abs((datetime.now(UTC) - record.epoch).total_seconds()) < 5.0
 
 
-@patch("oure.data.spacetrack.httpx.AsyncClient")
+@patch("digant.data.spacetrack.httpx.AsyncClient")
 def test_fetch_all_leo_caching(mock_client_cls):
     fetcher = SpaceTrackFetcher(username="mock", password="mock")
 
@@ -118,7 +118,7 @@ def test_fetch_all_leo_caching(mock_client_cls):
     mock_cache.get.assert_called_with("spacetrack_bulk_leo")
 
 
-@patch("oure.data.spacetrack.httpx.AsyncClient")
+@patch("digant.data.spacetrack.httpx.AsyncClient")
 def test_fetch_chunks(mock_client_cls):
     # Reduce chunk size to 2 to force chunking
     fetcher = SpaceTrackFetcher(username="mock", password="mock")

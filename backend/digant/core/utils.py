@@ -1,6 +1,6 @@
 # MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
 """
-OURE Core - Shared Utility Functions
+DIGANT Core - Shared Utility Functions
 =====================================
 Domain-agnostic utilities shared across CLI, API, and other layers.
 """
@@ -14,11 +14,11 @@ from typing import Any
 
 import numpy as np
 
-from oure.core import constants
-from oure.core.exceptions import KeplerConvergenceError
-from oure.core.models import CovarianceMatrix, StateVector
+from digant.core import constants
+from digant.core.exceptions import KeplerConvergenceError
+from digant.core.models import CovarianceMatrix, StateVector
 
-logger = logging.getLogger("oure.core.utils")
+logger = logging.getLogger("digant.core.utils")
 
 
 def _solve_kepler_scalar(M: float, e: float, tol: float = 1e-12, max_iter: int = 50) -> float:

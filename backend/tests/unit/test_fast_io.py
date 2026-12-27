@@ -5,8 +5,8 @@ from datetime import UTC, datetime
 import numpy as np
 import polars as pl
 
-from oure.core.models import StateVector
-from oure.data.fast_io import EphemerisIO
+from digant.core.models import StateVector
+from digant.data.fast_io import EphemerisIO
 
 
 def test_to_dataframe():

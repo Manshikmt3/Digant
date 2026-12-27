@@ -1,6 +1,6 @@
 # MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
 """
-OURE FastAPI Backend
+DIGANT FastAPI Backend
 ====================
 All conjunction, avoidance, sensor, breakup, CDM, report, export, watchlist,
 fleet-screening, negotiation, and 72-hour sync endpoints.
@@ -26,39 +26,39 @@ from fastapi.responses import Response
 from prometheus_fastapi_instrumentator import Instrumentator
 from pydantic import BaseModel, Field, field_validator
 
-from oure.api.middleware import require_api_key
-from oure.api.negotiate import router as negotiate_router
-from oure.api.tasks import execute_fleet_screening_sync
-from oure.conjunction.assessor import ConjunctionAssessor
-from oure.conjunction.tca_finder import TCARefinementEngine
-from oure.core.config import settings
-from oure.core.exceptions import DataFetchError
-from oure.core.models import ConjunctionEvent, CovarianceMatrix, StateVector
-from oure.core.utils import default_covariance, tle_to_initial_state
-from oure.data.cache import CacheManager
-from oure.data.cdm_parser import CDMParser
-from oure.data.cdm_writer import CDMWriter
-from oure.data.noaa import NOAASolarFluxFetcher
-from oure.data.oem import OEMWriter
-from oure.data.scheduler import (
+from digant.api.middleware import require_api_key
+from digant.api.negotiate import router as negotiate_router
+from digant.api.tasks import execute_fleet_screening_sync
+from digant.conjunction.assessor import ConjunctionAssessor
+from digant.conjunction.tca_finder import TCARefinementEngine
+from digant.core.config import settings
+from digant.core.exceptions import DataFetchError
+from digant.core.models import ConjunctionEvent, CovarianceMatrix, StateVector
+from digant.core.utils import default_covariance, tle_to_initial_state
+from digant.data.cache import CacheManager
+from digant.data.cdm_parser import CDMParser
+from digant.data.cdm_writer import CDMWriter
+from digant.data.noaa import NOAASolarFluxFetcher
+from digant.data.oem import OEMWriter
+from digant.data.scheduler import (
     BackgroundSyncScheduler,
     compute_real_high_risk_conjunctions,
     run_scheduled_sync,
 )
-from oure.data.spacetrack import SpaceTrackFetcher, seed_from_snapshot_if_empty
-from oure.physics.breakup import BreakupModel
-from oure.physics.factory import PropagatorFactory
-from oure.physics.maneuver import Maneuver, ManeuverPropagator
-from oure.physics.numerical import NumericalPropagator
-from oure.physics.sgp4_propagator import SGP4Propagator
-from oure.reporting.pdf_report import ConjunctionReportGenerator
-from oure.risk.calculator import RiskCalculator
-from oure.risk.optimizer import ManeuverOptimizer
-from oure.uncertainty.sensor import SensorTaskingSimulator
+from digant.data.spacetrack import SpaceTrackFetcher, seed_from_snapshot_if_empty
+from digant.physics.breakup import BreakupModel
+from digant.physics.factory import PropagatorFactory
+from digant.physics.maneuver import Maneuver, ManeuverPropagator
+from digant.physics.numerical import NumericalPropagator
+from digant.physics.sgp4_propagator import SGP4Propagator
+from digant.reporting.pdf_report import ConjunctionReportGenerator
+from digant.risk.calculator import RiskCalculator
+from digant.risk.optimizer import ManeuverOptimizer
+from digant.uncertainty.sensor import SensorTaskingSimulator
 
-logger = logging.getLogger("oure.api")
+logger = logging.getLogger("digant.api")
 
-_local_executor = ThreadPoolExecutor(max_workers=2, thread_name_prefix="oure-job")
+_local_executor = ThreadPoolExecutor(max_workers=2, thread_name_prefix="digant-job")
 _scheduler: BackgroundSyncScheduler | None = None
 
 
@@ -77,7 +77,7 @@ async def lifespan(_app: FastAPI):
     global _scheduler
     cache = _get_cache()
     seed_from_snapshot_if_empty(cache, _seed_snapshot_path())
-    if os.getenv("OURE_DISABLE_SCHEDULER", "0") != "1":
+    if os.getenv("DIGANT_DISABLE_SCHEDULER", "0") != "1":
         _scheduler = BackgroundSyncScheduler(cache=cache)
         _scheduler.start()
     try:
@@ -89,7 +89,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="OURE API",
+    title="DIGANT API",
     version="1.1.0",
     description="Orbital Uncertainty & Risk Engine API (real data only)",
     lifespan=lifespan,
@@ -364,7 +364,7 @@ def _try_celery_submit(primary_id: str, secondary_ids: list[str]) -> str | None:
 
         r = Redis.from_url(settings.celery_broker_url, socket_connect_timeout=0.4)
         r.ping()
-        from oure.api.tasks import run_fleet_screening
+        from digant.api.tasks import run_fleet_screening
 
         task = run_fleet_screening.delay(primary_id, secondary_ids)
         return str(task.id)
@@ -412,7 +412,7 @@ def get_task_status(task_id: str) -> dict[str, Any]:
     try:
         from celery.result import AsyncResult
 
-        from oure.api.celery_app import celery_app
+        from digant.api.celery_app import celery_app
 
         task_result = AsyncResult(task_id, app=celery_app)
         response: dict[str, Any] = {"task_id": task_id, "state": task_result.state}
@@ -788,7 +788,7 @@ def generate_pdf_report(req: PairRequest) -> Response:
         content=pdf_bytes,
         media_type="application/pdf",
         headers={
-            "Content-Disposition": f'attachment; filename="oure-report-{p_tle.sat_id}-{s_tle.sat_id}.pdf"'
+            "Content-Disposition": f'attachment; filename="digant-report-{p_tle.sat_id}-{s_tle.sat_id}.pdf"'
         },
     )
 

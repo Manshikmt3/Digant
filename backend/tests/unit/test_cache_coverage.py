@@ -1,8 +1,8 @@
 import sqlite3
 from datetime import UTC, datetime, timedelta
 
-from oure.core.models import TLERecord
-from oure.data.cache import CacheManager
+from digant.core.models import TLERecord
+from digant.data.cache import CacheManager
 
 
 def test_cache_get_risk_history(tmp_path):

@@ -1,8 +1,8 @@
 import numpy as np
 
-from oure.conjunction.assessor import ConjunctionAssessor
-from oure.core.models import CovarianceMatrix
-from oure.physics.sgp4_propagator import SGP4Propagator
+from digant.conjunction.assessor import ConjunctionAssessor
+from digant.core.models import CovarianceMatrix
+from digant.physics.sgp4_propagator import SGP4Propagator
 
 
 def test_conjunction_assessor(dummy_state_primary, dummy_state_secondary, sample_tle):

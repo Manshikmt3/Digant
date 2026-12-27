@@ -1,5 +1,5 @@
 """
-OURE CLI - Fetch Command
+DIGANT CLI - Fetch Command
 ========================
 """
 
@@ -16,7 +16,7 @@ from .utils import UI, console
 
 def _approx_altitude(mean_motion_rev_day: float) -> float:
     """Quick altitude estimate from mean motion."""
-    from oure.core import constants
+    from digant.core import constants
 
     n = mean_motion_rev_day * constants.TWO_PI / constants.SECONDS_PER_DAY
     a = (constants.MU_KM3_S2 / n**2) ** (1 / 3) if n > 0 else constants.R_EARTH_KM + 400
@@ -76,11 +76,11 @@ def fetch(
     """
     Fetch TLE data from Space-Track.org and F10.7 flux from NOAA.
     """
-    oure_ctx: OUREContext = ctx.obj
+    digant_ctx: OUREContext = ctx.obj
     UI.header("Data Ingestion Engine", "Syncing orbital catalogs and space weather")
 
     with console.status("[bold cyan]Fetching solar flux from NOAA..."):
-        flux_data = oure_ctx.flux_fetcher.fetch()
+        flux_data = digant_ctx.flux_fetcher.fetch()
         if flux_data:
             f = flux_data[0]
             console.print(
@@ -102,7 +102,7 @@ def fetch(
 
     try:
         with console.status("[bold cyan]Querying Space-Track API..."):
-            records = oure_ctx.tle_fetcher.fetch(
+            records = digant_ctx.tle_fetcher.fetch(
                 sat_ids=ids_to_fetch, force_refresh=force_refresh
             )
     except Exception as e:

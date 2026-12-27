@@ -1,6 +1,6 @@
 # MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
 """
-OURE API - TraCSS Autonomous Negotiation
+DIGANT API - TraCSS Autonomous Negotiation
 ========================================
 """
 
@@ -10,9 +10,9 @@ from datetime import datetime
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
-from oure.api.middleware import require_api_key
+from digant.api.middleware import require_api_key
 
-logger = logging.getLogger("oure.api.negotiate")
+logger = logging.getLogger("digant.api.negotiate")
 router = APIRouter(prefix="/negotiate", tags=["Negotiation"])
 
 
@@ -49,20 +49,20 @@ def negotiate_maneuver(request: TraCSSNegotiationRequest) -> TraCSSNegotiationRe
     if not request.their_maneuver_capability:
         return TraCSSNegotiationResponse(
             decision="WE_WILL_MANEUVER",
-            reason="External satellite lacks maneuver capability. OURE operator assumes burden.",
+            reason="External satellite lacks maneuver capability. DIGANT operator assumes burden.",
         )
 
     OUR_FUEL_MASS_KG = 50.0
     if request.their_fuel_mass_kg < 5.0 and OUR_FUEL_MASS_KG >= 5.0:
         return TraCSSNegotiationResponse(
             decision="WE_WILL_MANEUVER",
-            reason="External satellite is in critical fuel state (< 5kg). OURE operator assumes burden.",
+            reason="External satellite is in critical fuel state (< 5kg). DIGANT operator assumes burden.",
         )
 
     if OUR_FUEL_MASS_KG >= request.their_fuel_mass_kg:
         return TraCSSNegotiationResponse(
             decision="WE_WILL_MANEUVER",
-            reason="OURE operator has higher fuel reserves. We will execute avoidance.",
+            reason="DIGANT operator has higher fuel reserves. We will execute avoidance.",
         )
 
     return TraCSSNegotiationResponse(

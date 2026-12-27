@@ -1,10 +1,10 @@
-from oure.physics.sgp4_propagator import SGP4Propagator
+from digant.physics.sgp4_propagator import SGP4Propagator
 
 
 def test_sgp4_base(sample_tle, dummy_state):
     propagator = SGP4Propagator(sample_tle)
 
-    from oure.core.models import StateVector
+    from digant.core.models import StateVector
 
     # Use TLE epoch to prevent massive orbital decay in SGP4 prediction
     state_at_epoch = StateVector(
@@ -23,7 +23,7 @@ def test_sgp4_base(sample_tle, dummy_state):
 def test_sgp4_propagate_sequence(sample_tle, dummy_state):
     from datetime import timedelta
 
-    from oure.core.models import StateVector
+    from digant.core.models import StateVector
 
     propagator = SGP4Propagator(sample_tle)
     state_at_epoch = StateVector(

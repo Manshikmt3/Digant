@@ -2,8 +2,8 @@ from datetime import UTC, datetime, timedelta
 
 import numpy as np
 
-from oure.conjunction.tca_finder import TCARefinementEngine
-from oure.core.models import StateVector
+from digant.conjunction.tca_finder import TCARefinementEngine
+from digant.core.models import StateVector
 
 
 class MockPropagator:

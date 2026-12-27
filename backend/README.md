@@ -1,6 +1,6 @@
-# OURE Python Backend (MIT License)
+# DIGANT Python Backend (MIT License)
 
-Derived from `reference/OURE-main` (Copyright (c) 2026 hrishi, MIT License — see [LICENSE](./LICENSE)).
+Derived from `reference/DIGANT-main` (Copyright (c) 2026 hrishi, MIT License — see [LICENSE](./LICENSE)).
 
 Install locally with `uv`:
 

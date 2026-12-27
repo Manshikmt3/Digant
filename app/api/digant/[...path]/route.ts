@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const BACKEND_URL = process.env.OURE_BACKEND_URL || "http://127.0.0.1:8000";
-const SERVER_API_KEY = process.env.OURE_API_KEY || "";
+const BACKEND_URL = process.env.DIGANT_BACKEND_URL || "http://127.0.0.1:8000";
+const SERVER_API_KEY = process.env.DIGANT_API_KEY || "";
 
 // Strict allow-list of upstream endpoints (prevents SSRF / arbitrary forwarding)
 const ALLOWED_EXACT = new Map<string, { method: string; upstream: string; auth: boolean; binary?: boolean }>([
@@ -77,7 +77,7 @@ async function handle(
 
   if (route.auth && !SERVER_API_KEY) {
     return NextResponse.json(
-      { detail: "Server is missing OURE_API_KEY in .env. Configure it on the server and restart." },
+      { detail: "Server is missing DIGANT_API_KEY in .env. Configure it on the server and restart." },
       { status: 503 }
     );
   }
@@ -130,7 +130,7 @@ async function handle(
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Backend unavailable";
     return NextResponse.json(
-      { detail: `Could not reach OURE Python backend at ${BACKEND_URL}: ${msg}` },
+      { detail: `Could not reach DIGANT Python backend at ${BACKEND_URL}: ${msg}` },
       { status: 503 }
     );
   }

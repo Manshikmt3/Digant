@@ -3,8 +3,8 @@ from datetime import UTC, datetime
 import numpy as np
 import pytest
 
-from oure.core.models import ConjunctionEvent, CovarianceMatrix, RiskResult, StateVector
-from oure.risk.alert import AlertClassifier
+from digant.core.models import ConjunctionEvent, CovarianceMatrix, RiskResult, StateVector
+from digant.risk.alert import AlertClassifier
 
 
 @pytest.fixture

@@ -8,9 +8,9 @@ from datetime import datetime
 
 import numpy as np
 
-from oure.core.models import StateVector
+from digant.core.models import StateVector
 
-logger = logging.getLogger("oure.physics.breakup")
+logger = logging.getLogger("digant.physics.breakup")
 
 
 class BreakupModel:

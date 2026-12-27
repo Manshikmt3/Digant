@@ -3,7 +3,7 @@
 
 import numpy as np
 
-from oure.core.exceptions import KeplerConvergenceError
+from digant.core.exceptions import KeplerConvergenceError
 
 
 def solve_kepler_vectorized(

@@ -2,8 +2,8 @@ from datetime import UTC, datetime
 
 import numpy as np
 
-from oure.core.models import StateVector
-from oure.physics.breakup import BreakupModel
+from digant.core.models import StateVector
+from digant.physics.breakup import BreakupModel
 
 
 def test_breakup_model():

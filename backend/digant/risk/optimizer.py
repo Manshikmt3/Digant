@@ -1,6 +1,6 @@
 # MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
 """
-OURE Risk Calculation - Maneuver Optimizer (Fixed)
+DIGANT Risk Calculation - Maneuver Optimizer (Fixed)
 ==================================================
 SLSQP minimum-fuel Delta-V optimizer starting nominal TCA search from
 current UTC time (or explicit `search_start`).
@@ -15,18 +15,18 @@ from datetime import UTC, datetime, timedelta
 import numpy as np
 from scipy.optimize import minimize
 
-from oure.conjunction.tca_finder import TCARefinementEngine
-from oure.core.models import (
+from digant.conjunction.tca_finder import TCARefinementEngine
+from digant.core.models import (
     ConjunctionEvent,
     CovarianceMatrix,
     OptimizationResult,
     StateVector,
 )
-from oure.physics.base import BasePropagator
-from oure.physics.maneuver import Maneuver, ManeuverPropagator
-from oure.risk.calculator import RiskCalculator
+from digant.physics.base import BasePropagator
+from digant.physics.maneuver import Maneuver, ManeuverPropagator
+from digant.risk.calculator import RiskCalculator
 
-logger = logging.getLogger("oure.risk.optimizer")
+logger = logging.getLogger("digant.risk.optimizer")
 
 
 class ManeuverOptimizer:

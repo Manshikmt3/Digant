@@ -1,7 +1,7 @@
 import json
 from unittest.mock import MagicMock, patch
 
-from oure.data.noaa import NOAASolarFluxFetcher
+from digant.data.noaa import NOAASolarFluxFetcher
 
 
 @patch("httpx.AsyncClient.get")

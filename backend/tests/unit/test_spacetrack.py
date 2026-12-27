@@ -2,8 +2,8 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from oure.data.cache import CacheManager
-from oure.data.spacetrack import SpaceTrackFetcher
+from digant.data.cache import CacheManager
+from digant.data.spacetrack import SpaceTrackFetcher
 
 
 @pytest.fixture

@@ -1,6 +1,6 @@
 import numpy as np
 
-from oure.risk.conjunction import check_conjunctions
+from digant.risk.conjunction import check_conjunctions
 
 
 def generate_mock_sats(n: int) -> list[dict]:

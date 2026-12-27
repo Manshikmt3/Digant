@@ -1,25 +1,25 @@
 # MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
 """
-OURE Performance Metrics Manager
+DIGANT Performance Metrics Manager
 ================================
 """
 
 from prometheus_client import Counter, Histogram, Summary
 
 SATELLITES_PROPAGATED = Counter(
-    "oure_satellites_propagated_total",
+    "digant_satellites_propagated_total",
     "Total number of satellite trajectories propagated",
     ["propagator_type"],
 )
 
 RISK_CALCULATION_DURATION = Histogram(
-    "oure_risk_calculation_seconds",
+    "digant_risk_calculation_seconds",
     "Time spent calculating Pc for a conjunction",
     buckets=(0.01, 0.05, 0.1, 0.5, 1.0, 5.0),
 )
 
 SCREENING_TASK_DURATION = Summary(
-    "oure_screening_task_seconds",
+    "digant_screening_task_seconds",
     "Time spent on a full fleet screening background task",
 )
 

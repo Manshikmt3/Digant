@@ -1,7 +1,7 @@
 import numpy as np
 
-from oure.core.constants import MU_KM3_S2
-from oure.physics.frames import coe2rv_vectorized, rv2coe_vectorized
+from digant.core.constants import MU_KM3_S2
+from digant.physics.frames import coe2rv_vectorized, rv2coe_vectorized
 
 
 def test_rv2coe_and_back():

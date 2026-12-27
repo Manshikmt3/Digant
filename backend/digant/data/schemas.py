@@ -1,6 +1,6 @@
 # MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
 """
-OURE Data Ingestion Layer - Schemas
+DIGANT Data Ingestion Layer - Schemas
 ===================================
 Pydantic schemas for data validation.
 """

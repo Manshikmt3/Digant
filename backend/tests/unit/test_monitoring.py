@@ -4,9 +4,9 @@ from unittest.mock import MagicMock, patch
 import numpy as np
 import pytest
 
-from oure.core.models import ConjunctionEvent, CovarianceMatrix, StateVector, TLERecord
-from oure.monitoring.alerting import AlertDispatcher
-from oure.monitoring.watchlist import WatchlistAlert, WatchlistMonitor
+from digant.core.models import ConjunctionEvent, CovarianceMatrix, StateVector, TLERecord
+from digant.monitoring.alerting import AlertDispatcher
+from digant.monitoring.watchlist import WatchlistAlert, WatchlistMonitor
 
 
 def test_alert_dispatcher_with_webhook():
@@ -64,16 +64,16 @@ def test_watchlist_monitor_run_screening_and_alerts():
         "456", "SAT2", "line1", "line2", epoch, 0, 0, 0, 0, 0, 15.0, 0
     )
 
-    with patch("oure.monitoring.watchlist.SpaceTrackFetcher") as mock_fetcher_cls:
+    with patch("digant.monitoring.watchlist.SpaceTrackFetcher") as mock_fetcher_cls:
         mock_fetcher = mock_fetcher_cls.return_value
         mock_fetcher.fetch.return_value = [mock_record1, mock_record2]
 
-        with patch("oure.monitoring.watchlist.NOAASolarFluxFetcher") as mock_flux_cls:
+        with patch("digant.monitoring.watchlist.NOAASolarFluxFetcher") as mock_flux_cls:
             mock_flux = mock_flux_cls.return_value
             mock_flux.get_current_f107.return_value = 150.0
 
             with patch(
-                "oure.monitoring.watchlist.ConjunctionAssessor"
+                "digant.monitoring.watchlist.ConjunctionAssessor"
             ) as mock_assessor_cls:
                 mock_assessor = mock_assessor_cls.return_value
                 state = StateVector(
@@ -85,7 +85,7 @@ def test_watchlist_monitor_run_screening_and_alerts():
                 )
                 mock_assessor.find_conjunctions.return_value = [event]
 
-                with patch("oure.monitoring.watchlist.RiskCalculator") as mock_calc_cls:
+                with patch("digant.monitoring.watchlist.RiskCalculator") as mock_calc_cls:
                     mock_calc = mock_calc_cls.return_value
                     res_mock = MagicMock()
                     res_mock.pc = 1e-3

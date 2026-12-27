@@ -1,6 +1,6 @@
 # MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
 """
-OURE Core Data Models
+DIGANT Core Data Models
 =====================
 Immutable dataclasses that flow between all layers of the system.
 No business logic here — pure data containers with validation.

@@ -1,6 +1,6 @@
 # MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
 """
-OURE CLI - Export / CDM / PDF Report Commands (Fixed)
+DIGANT CLI - Export / CDM / PDF Report Commands (Fixed)
 =====================================================
 Uses real cached TLE data and current UTC epoch (no mock events).
 """
@@ -12,13 +12,13 @@ from typing import Any
 import click
 import numpy as np
 
-from oure.conjunction.tca_finder import TCARefinementEngine
-from oure.core.models import ConjunctionEvent, StateVector
-from oure.core.utils import default_covariance, tle_to_initial_state
-from oure.data.cdm_writer import CDMWriter
-from oure.data.oem import OEMWriter
-from oure.physics.sgp4_propagator import SGP4Propagator
-from oure.reporting.pdf_report import ConjunctionReportGenerator
+from digant.conjunction.tca_finder import TCARefinementEngine
+from digant.core.models import ConjunctionEvent, StateVector
+from digant.core.utils import default_covariance, tle_to_initial_state
+from digant.data.cdm_writer import CDMWriter
+from digant.data.oem import OEMWriter
+from digant.physics.sgp4_propagator import SGP4Propagator
+from digant.reporting.pdf_report import ConjunctionReportGenerator
 
 from .main import cli
 from .utils import UI

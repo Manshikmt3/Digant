@@ -1,5 +1,5 @@
 """
-OURE CLI - Shatter Command (Debris Fragmentation Modeling)
+DIGANT CLI - Shatter Command (Debris Fragmentation Modeling)
 ==========================================================
 """
 
@@ -10,9 +10,9 @@ import numpy as np
 from rich.panel import Panel
 from rich.progress import Progress, SpinnerColumn, TextColumn
 
-from oure.conjunction.tca_finder import TCARefinementEngine
-from oure.physics.breakup import BreakupModel
-from oure.physics.numerical import NumericalPropagator
+from digant.conjunction.tca_finder import TCARefinementEngine
+from digant.physics.breakup import BreakupModel
+from digant.physics.numerical import NumericalPropagator
 
 from .main import OUREContext, cli
 from .utils import UI, _tle_to_initial_state, console
@@ -46,7 +46,7 @@ def shatter(
     """
     Simulate a hypervelocity collision and propagate the resulting debris cloud.
     """
-    oure_ctx: OUREContext = ctx.obj
+    digant_ctx: OUREContext = ctx.obj
     UI.header(
         "Collision Fragmentation Engine", "NASA-standard hypervelocity breakup modeling"
     )
@@ -54,9 +54,9 @@ def shatter(
     with console.status("[bold cyan]Fetching orbital data..."):
         records = {
             r.sat_id: r
-            for r in oure_ctx.tle_fetcher.fetch(sat_ids=[primary, secondary])
+            for r in digant_ctx.tle_fetcher.fetch(sat_ids=[primary, secondary])
         }
-        flux = oure_ctx.flux_fetcher.get_current_f107()
+        flux = digant_ctx.flux_fetcher.get_current_f107()
 
     if primary not in records or secondary not in records:
         UI.error(f"Satellite data missing for {primary} or {secondary}.")
@@ -86,7 +86,7 @@ def shatter(
     s_tca = base_prop.propagate_to(s_state, tca)
     # Align secondary to primary perfectly for impact
     # Use StateVector constructor directly
-    from oure.core.models import StateVector
+    from digant.core.models import StateVector
 
     s_tca_aligned = StateVector(r=p_tca.r, v=s_tca.v, epoch=tca, sat_id=s_tca.sat_id)
 

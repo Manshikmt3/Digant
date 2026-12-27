@@ -1,4 +1,4 @@
-from oure.risk.plotter import RiskPlotter
+from digant.risk.plotter import RiskPlotter
 
 
 def test_risk_plotter_bplane(tmp_path):

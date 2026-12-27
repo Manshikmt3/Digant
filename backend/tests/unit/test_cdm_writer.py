@@ -6,8 +6,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from oure.core.models import ConjunctionEvent, CovarianceMatrix, StateVector
-from oure.data.cdm_writer import CDMWriter
+from digant.core.models import ConjunctionEvent, CovarianceMatrix, StateVector
+from digant.data.cdm_writer import CDMWriter
 
 
 @pytest.mark.req("REQ-DATA-03")

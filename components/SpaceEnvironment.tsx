@@ -923,8 +923,6 @@ export default function SpaceEnvironment({
     <>
       <DeepSpaceCosmos />
       <DeepSpaceStarfield count={5800} />
-      <FineAstronomicalRingBand focusScaleRef={focusScaleRef} />
-      <InclinedOrbitalRings focusScaleRef={focusScaleRef} />
     </>
   );
 }

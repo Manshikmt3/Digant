@@ -2,10 +2,10 @@ from datetime import UTC, datetime, timedelta
 
 import numpy as np
 
-from oure.core.models import TLERecord
-from oure.data.spacetrack import compute_tle_quality
-from oure.physics.numerical import NumericalPropagator
-from oure.risk.foster import MonteCarloSampler
+from digant.core.models import TLERecord
+from digant.data.spacetrack import compute_tle_quality
+from digant.physics.numerical import NumericalPropagator
+from digant.risk.foster import MonteCarloSampler
 
 
 def test_numerical_vectorized_third_body():

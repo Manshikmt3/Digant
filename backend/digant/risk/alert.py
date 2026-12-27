@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-from oure.core.models import RiskResult
+from digant.core.models import RiskResult
 
 
 class AlertClassifier:

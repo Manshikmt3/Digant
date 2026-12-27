@@ -1,12 +1,12 @@
 """
-OURE CLI - CDM Assess Command
+DIGANT CLI - CDM Assess Command
 =============================
 """
 
 import click
 
-from oure.data.cdm_parser import CDMParser
-from oure.risk.calculator import RiskCalculator
+from digant.data.cdm_parser import CDMParser
+from digant.risk.calculator import RiskCalculator
 
 from .main import cli
 from .utils import UI, _print_results_table, _print_summary_banner

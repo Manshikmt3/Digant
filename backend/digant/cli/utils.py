@@ -1,7 +1,7 @@
 """
-OURE CLI - Design System & UI Utilities
+DIGANT CLI - Design System & UI Utilities
 =======================================
-Centralized theme and components for a consistent OURE experience.
+Centralized theme and components for a consistent DIGANT experience.
 """
 
 import json
@@ -14,12 +14,12 @@ from rich.panel import Panel
 from rich.table import Table
 from rich.theme import Theme
 
-from oure.core.models import CovarianceMatrix, RiskResult, StateVector
+from digant.core.models import CovarianceMatrix, RiskResult, StateVector
 
-logger = logging.getLogger("oure.cli.utils")
+logger = logging.getLogger("digant.cli.utils")
 
-# Define the official OURE Brand Theme
-OURE_THEME = Theme(
+# Define the official DIGANT Brand Theme
+DIGANT_THEME = Theme(
     {
         "info": "cyan",
         "warning": "bold yellow",
@@ -30,7 +30,7 @@ OURE_THEME = Theme(
     }
 )
 
-console = Console(theme=OURE_THEME)
+console = Console(theme=DIGANT_THEME)
 
 
 class UI:
@@ -38,7 +38,7 @@ class UI:
 
     @staticmethod
     def header(title: str, subtitle: str | None = None) -> None:
-        """Prints a branded OURE header."""
+        """Prints a branded DIGANT header."""
         logo = """[cyan]   ██████╗ ██╗   ██╗██████╗ ███████╗
   ██╔═══██╗██║   ██║██╔══██╗██╔════╝
   ██║   ██║██║   ██║██████╔╝█████╗
@@ -47,7 +47,7 @@ class UI:
    ╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝[/cyan]
 """
         content = (
-            f"{logo}\n[bold white]OURE[/bold white] [dim]|[/dim] [info]{title}[/info]"
+            f"{logo}\n[bold white]DIGANT[/bold white] [dim]|[/dim] [info]{title}[/info]"
         )
         if subtitle:
             content += f"\n[dim]{subtitle}[/dim]"
@@ -74,15 +74,15 @@ class UI:
 
 
 def _tle_to_initial_state(tle: Any) -> StateVector:
-    """Backward-compatible wrapper. Use oure.core.utils.tle_to_initial_state instead."""
-    from oure.core.utils import tle_to_initial_state
+    """Backward-compatible wrapper. Use digant.core.utils.tle_to_initial_state instead."""
+    from digant.core.utils import tle_to_initial_state
 
     return tle_to_initial_state(tle)
 
 
 def _default_covariance(sat_id: str, sigma_km: float = 0.5) -> CovarianceMatrix:
-    """Backward-compatible wrapper. Use oure.core.utils.default_covariance instead."""
-    from oure.core.utils import default_covariance
+    """Backward-compatible wrapper. Use digant.core.utils.default_covariance instead."""
+    from digant.core.utils import default_covariance
 
     return default_covariance(sat_id, sigma_km)
 

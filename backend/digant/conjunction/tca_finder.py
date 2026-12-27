@@ -1,9 +1,9 @@
 # MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
 """
-OURE Conjunction Assessment - TCA Finder (Fixed)
+DIGANT Conjunction Assessment - TCA Finder (Fixed)
 ================================================
 Orbit-aware multi-minimum coarse scan followed by golden-section refinement.
-Replaces OURE's fixed 8-sample coarse scan so fast/multi-orbit encounters
+Replaces DIGANT's fixed 8-sample coarse scan so fast/multi-orbit encounters
 are never missed.
 """
 
@@ -14,9 +14,9 @@ from datetime import datetime, timedelta
 
 import numpy as np
 
-from oure.core import constants
-from oure.core.models import StateVector
-from oure.physics.base import BasePropagator
+from digant.core import constants
+from digant.core.models import StateVector
+from digant.physics.base import BasePropagator
 
 
 class TCARefinementEngine:

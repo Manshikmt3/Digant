@@ -2,8 +2,8 @@ from datetime import UTC, datetime
 
 import numpy as np
 
-from oure.core.models import StateVector
-from oure.data.oem import OEMWriter
+from digant.core.models import StateVector
+from digant.data.oem import OEMWriter
 
 
 def test_oem_writer():

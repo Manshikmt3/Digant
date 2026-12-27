@@ -5,13 +5,13 @@ import numpy as np
 import pytest
 from click.testing import CliRunner
 
-from oure.cli.cmd_avoid import (
+from digant.cli.cmd_avoid import (
     _run_baseline_assessment,
     _run_optimization,
     _run_trade_space,
 )
-from oure.cli.main import cli
-from oure.core.models import (
+from digant.cli.main import cli
+from digant.core.models import (
     CovarianceMatrix,
     OptimizationResult,
     RiskResult,
@@ -25,8 +25,8 @@ def runner():
     return CliRunner()
 
 
-@patch("oure.cli.cmd_avoid.TCARefinementEngine")
-@patch("oure.cli.cmd_avoid.NumericalPropagator")
+@patch("digant.cli.cmd_avoid.TCARefinementEngine")
+@patch("digant.cli.cmd_avoid.NumericalPropagator")
 def test_run_baseline_assessment_no_conjunction(mock_prop_cls, mock_tca_cls):
     mock_tca = MagicMock()
     mock_tca_cls.return_value = mock_tca
@@ -44,9 +44,9 @@ def test_run_baseline_assessment_no_conjunction(mock_prop_cls, mock_tca_cls):
     assert event is None
 
 
-@patch("oure.cli.cmd_avoid.TCARefinementEngine")
-@patch("oure.cli.cmd_avoid.NumericalPropagator")
-@patch("oure.cli.cmd_avoid.RiskCalculator")
+@patch("digant.cli.cmd_avoid.TCARefinementEngine")
+@patch("digant.cli.cmd_avoid.NumericalPropagator")
+@patch("digant.cli.cmd_avoid.RiskCalculator")
 def test_run_baseline_assessment_happy(mock_calc_cls, mock_prop_cls, mock_tca_cls):
     t0 = datetime.now(UTC)
     mock_tca = MagicMock()
@@ -78,7 +78,7 @@ def test_run_baseline_assessment_happy(mock_calc_cls, mock_prop_cls, mock_tca_cl
     assert event.primary_id == "123"
 
 
-@patch("oure.cli.cmd_avoid.ManeuverOptimizer")
+@patch("digant.cli.cmd_avoid.ManeuverOptimizer")
 def test_run_optimization_success(mock_opt_cls):
     mock_opt = MagicMock()
     mock_opt_cls.return_value = mock_opt
@@ -93,7 +93,7 @@ def test_run_optimization_success(mock_opt_cls):
     _run_optimization(p_state, p_state, p_cov, p_cov, t0, MagicMock(), 12.0)
 
 
-@patch("oure.cli.cmd_avoid.ManeuverOptimizer")
+@patch("digant.cli.cmd_avoid.ManeuverOptimizer")
 def test_run_optimization_failure(mock_opt_cls):
     mock_opt = MagicMock()
     mock_opt_cls.return_value = mock_opt
@@ -108,8 +108,8 @@ def test_run_optimization_failure(mock_opt_cls):
     _run_optimization(p_state, p_state, p_cov, p_cov, t0, MagicMock(), 12.0)
 
 
-@patch("oure.cli.cmd_avoid.TCARefinementEngine")
-@patch("oure.cli.cmd_avoid.RiskCalculator")
+@patch("digant.cli.cmd_avoid.TCARefinementEngine")
+@patch("digant.cli.cmd_avoid.RiskCalculator")
 def test_run_trade_space(mock_calc_cls, mock_tca_cls):
     t0 = datetime.now(UTC)
     mock_tca = MagicMock()
@@ -135,9 +135,9 @@ def test_run_trade_space(mock_calc_cls, mock_tca_cls):
     )
 
 
-@patch("oure.cli.main.OUREContext")
-@patch("oure.cli.cmd_avoid._run_baseline_assessment")
-@patch("oure.cli.cmd_avoid._run_optimization")
+@patch("digant.cli.main.OUREContext")
+@patch("digant.cli.cmd_avoid._run_baseline_assessment")
+@patch("digant.cli.cmd_avoid._run_optimization")
 def test_avoid_cmd_optimize(
     mock_opt, mock_baseline, mock_ctx_class, runner, sample_tle
 ):
@@ -176,9 +176,9 @@ def test_avoid_cmd_optimize(
     mock_opt.assert_called_once()
 
 
-@patch("oure.cli.main.OUREContext")
-@patch("oure.cli.cmd_avoid._run_baseline_assessment")
-@patch("oure.cli.cmd_avoid._run_trade_space")
+@patch("digant.cli.main.OUREContext")
+@patch("digant.cli.cmd_avoid._run_baseline_assessment")
+@patch("digant.cli.cmd_avoid._run_trade_space")
 def test_avoid_cmd_trade_space(mock_trade, mock_baseline, mock_ctx_class, runner):
     mock_ctx = MagicMock()
     mock_ctx_class.return_value = mock_ctx
@@ -215,7 +215,7 @@ def test_avoid_cmd_trade_space(mock_trade, mock_baseline, mock_ctx_class, runner
     mock_trade.assert_called_once()
 
 
-@patch("oure.cli.main.OUREContext")
+@patch("digant.cli.main.OUREContext")
 def test_avoid_cmd_fetch_error(mock_ctx_class, runner):
     mock_ctx = MagicMock()
     mock_ctx_class.return_value = mock_ctx
@@ -242,7 +242,7 @@ def test_avoid_cmd_fetch_error(mock_ctx_class, runner):
     assert "Data ingestion failed: Network error" in result.output
 
 
-@patch("oure.cli.main.OUREContext")
+@patch("digant.cli.main.OUREContext")
 def test_avoid_cmd_missing_sat(mock_ctx_class, runner):
     mock_ctx = MagicMock()
     mock_ctx_class.return_value = mock_ctx
@@ -271,8 +271,8 @@ def test_avoid_cmd_missing_sat(mock_ctx_class, runner):
     assert "Satellite data missing for 123 or 456" in result.output
 
 
-@patch("oure.cli.main.OUREContext")
-@patch("oure.cli.cmd_avoid.TCARefinementEngine")
+@patch("digant.cli.main.OUREContext")
+@patch("digant.cli.cmd_avoid.TCARefinementEngine")
 def test_avoid_cmd_no_conjunction(mock_tca_cls, mock_ctx_class, runner):
     mock_ctx = MagicMock()
     mock_ctx_class.return_value = mock_ctx
@@ -308,9 +308,9 @@ def test_avoid_cmd_no_conjunction(mock_tca_cls, mock_ctx_class, runner):
     assert "No conjunction detected in baseline trajectory" in result.output
 
 
-@patch("oure.cli.main.OUREContext")
-@patch("oure.cli.cmd_avoid._run_baseline_assessment")
-@patch("oure.cli.cmd_avoid._run_trade_space")
+@patch("digant.cli.main.OUREContext")
+@patch("digant.cli.cmd_avoid._run_baseline_assessment")
+@patch("digant.cli.cmd_avoid._run_trade_space")
 def test_avoid_interactive(mock_trade, mock_baseline, mock_ctx_class, runner):
     mock_ctx = MagicMock()
     mock_ctx_class.return_value = mock_ctx

@@ -1,6 +1,6 @@
 # MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
 """
-OURE Conjunction Assessment - Assessor (Fixed)
+DIGANT Conjunction Assessment - Assessor (Fixed)
 ==============================================
 Two-stage conjunction detection orchestrator with:
 1. Screening start at current UTC time (not stale TLE epoch) by default.
@@ -15,13 +15,13 @@ from datetime import UTC, datetime, timedelta
 
 import numpy as np
 
-from oure.core.models import ConjunctionEvent, CovarianceMatrix, StateVector
-from oure.physics.base import BasePropagator
+from digant.core.models import ConjunctionEvent, CovarianceMatrix, StateVector
+from digant.physics.base import BasePropagator
 
 from .spatial_index import KDTreeSpatialIndex
 from .tca_finder import TCARefinementEngine
 
-logger = logging.getLogger("oure.conjunction.assessor")
+logger = logging.getLogger("digant.conjunction.assessor")
 
 
 class ConjunctionAssessor:
@@ -142,7 +142,7 @@ class ConjunctionAssessor:
                     s_tca = s_prop.propagate_to(s_state, tca_epoch)
                     v_rel = float(np.linalg.norm(p_tca.v - s_tca.v))
 
-                    from oure.uncertainty.stm import STMCalculator
+                    from digant.uncertainty.stm import STMCalculator
 
                     stm_calc = STMCalculator(fidelity=1)
                     dt_p = (tca_epoch - primary_cov.epoch).total_seconds()

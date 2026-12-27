@@ -1,5 +1,5 @@
 """
-OURE CLI - Monitor Command
+DIGANT CLI - Monitor Command
 ==========================
 """
 

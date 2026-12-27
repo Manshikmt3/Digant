@@ -5,7 +5,7 @@ from unittest.mock import MagicMock, patch
 import httpx
 import pytest
 
-from oure.data.api_client import fetch_active_tles
+from digant.data.api_client import fetch_active_tles
 
 
 @pytest.mark.asyncio

@@ -2,8 +2,8 @@ from datetime import UTC, datetime
 
 import numpy as np
 
-from oure.core import constants
-from oure.physics.atmosphere import AtmosphereType, AtmosphericModel
+from digant.core import constants
+from digant.physics.atmosphere import AtmosphereType, AtmosphericModel
 
 
 def test_nasa_msfc_density_edge_cases():

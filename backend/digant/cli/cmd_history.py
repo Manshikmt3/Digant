@@ -1,5 +1,5 @@
 """
-OURE CLI - History Command (Risk Evolution)
+DIGANT CLI - History Command (Risk Evolution)
 ===========================================
 """
 
@@ -33,17 +33,17 @@ def history(ctx: click.Context, primary: str, secondary: str, output: str) -> No
     """
     Plot the historical evolution of collision risk (Pc) for a specific conjunction pair.
     """
-    oure_ctx: OUREContext = ctx.obj
+    digant_ctx: OUREContext = ctx.obj
     UI.header(
         "Risk History Engine", f"Tracking Pc evolution for {primary} vs {secondary}"
     )
 
-    records = oure_ctx.cache.get_risk_history(primary, secondary)
+    records = digant_ctx.cache.get_risk_history(primary, secondary)
 
     if not records:
         UI.error(
             f"No historical risk data found for {primary} vs {secondary}.",
-            "Run `oure monitor` first to populate the history database.",
+            "Run `digant monitor` first to populate the history database.",
         )
         return
 

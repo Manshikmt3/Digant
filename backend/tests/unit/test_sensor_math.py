@@ -2,8 +2,8 @@ from datetime import UTC, datetime
 
 import numpy as np
 
-from oure.core.models import CovarianceMatrix
-from oure.uncertainty.sensor import SensorTaskingSimulator
+from digant.core.models import CovarianceMatrix
+from digant.uncertainty.sensor import SensorTaskingSimulator
 
 
 def test_sensor_tasking_simulator():

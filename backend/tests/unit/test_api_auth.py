@@ -1,6 +1,6 @@
 from unittest.mock import MagicMock
 
-from oure.api.auth import APIKeyManager
+from digant.api.auth import APIKeyManager
 
 
 def test_api_key_manager_create_and_validate():

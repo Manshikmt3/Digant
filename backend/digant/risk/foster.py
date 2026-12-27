@@ -49,7 +49,7 @@ class FosterPcCalculator:
     def compute(
         self, b_miss: np.ndarray, C_2d: np.ndarray, propagation_age_hours: float = 0.0
     ) -> float:
-        logger = logging.getLogger("oure.risk.foster")
+        logger = logging.getLogger("digant.risk.foster")
         miss_distance = float(np.linalg.norm(b_miss))
         if (self.method == PcMethod.MONTE_CARLO) or (
             self.use_mc_fallback

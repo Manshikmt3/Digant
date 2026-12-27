@@ -1,2 +1,2 @@
 # MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
-"""OURE Data Ingestion layer."""
+"""DIGANT Data Ingestion layer."""

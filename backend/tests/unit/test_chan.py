@@ -1,6 +1,6 @@
 import numpy as np
 
-from oure.risk.chan import ChanPcCalculator
+from digant.risk.chan import ChanPcCalculator
 
 
 def test_chan_calculator_basic():
@@ -18,7 +18,7 @@ def test_chan_calculator_basic():
     assert 0.0 < pc < 1.0
 
     # Let's compare to a known rough analytical value or Foster
-    from oure.risk.foster import FosterPcCalculator
+    from digant.risk.foster import FosterPcCalculator
 
     foster_calc = FosterPcCalculator(hard_body_radius_km=1.0)
     pc_foster = foster_calc.compute(b, C)

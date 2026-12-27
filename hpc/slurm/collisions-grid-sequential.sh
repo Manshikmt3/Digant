@@ -1,10 +1,10 @@
 #!/bin/bash
-#SBATCH --job-name=oure-grid-seq
+#SBATCH --job-name=digant-grid-seq
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --time=00:10:00
-#SBATCH --output=oure-grid-seq-%j.out
+#SBATCH --output=digant-grid-seq-%j.out
 
 set -euo pipefail
 

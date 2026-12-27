@@ -2,7 +2,7 @@ import os
 
 import numpy as np
 
-from oure.cli.visualizer import visualize_conjunction
+from digant.cli.visualizer import visualize_conjunction
 
 
 def test_visualize_conjunction() -> None:
@@ -18,6 +18,6 @@ def test_visualize_conjunction() -> None:
     with open("test_conj.html", "r") as f:
         content = f.read()
         assert "plotly" in content
-        assert "OURE Conjunction View" in content
+        assert "DIGANT Conjunction View" in content
 
     os.remove("test_conj.html")

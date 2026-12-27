@@ -1,6 +1,6 @@
 import numpy as np
 
-from oure.uncertainty.stm import STMCalculator
+from digant.uncertainty.stm import STMCalculator
 
 
 def test_stm_calculator_shape(dummy_state):

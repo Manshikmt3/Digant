@@ -8,8 +8,8 @@ from datetime import datetime, timedelta
 
 import numpy as np
 
-from oure.core.models import StateVector
-from oure.physics.base import BasePropagator
+from digant.core.models import StateVector
+from digant.physics.base import BasePropagator
 
 
 @dataclass

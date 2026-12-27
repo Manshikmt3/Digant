@@ -47,10 +47,10 @@ export default function HighRiskForecastTable({
           <AlertCircle className="h-4 w-4 text-teal-300" />
           <div>
             <h2 id="forecast-title" className="text-sm font-bold text-white">
-              72-hour high-risk close approaches (OURE)
+              Predicted close approaches (next 72 hours)
             </h2>
             <p className="text-[11px] text-slate-400">
-              Computed from real TLE data using Foster 2D probability of collision.
+              Shows future predictions over the next 72 hours. Computed from real TLE data using Foster 2D probability of collision.
               {computedAt ? ` · Last run: ${new Date(computedAt).toISOString().replace(".000Z", "Z")}` : ""}
             </p>
           </div>

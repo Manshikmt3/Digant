@@ -93,7 +93,7 @@ async function readApiError(res: Response): Promise<string> {
   return `Request failed (${res.status})`;
 }
 
-export default function OureToolsDrawerContent({
+export default function DigantToolsDrawerContent({
   mode,
   tles,
   primaryNoradId,
@@ -138,7 +138,7 @@ export default function OureToolsDrawerContent({
     setBusy("analyze");
     setError("");
     try {
-      const res = await fetch("/api/oure/analyze/pair", {
+      const res = await fetch("/api/digant/analyze/pair", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -165,7 +165,7 @@ export default function OureToolsDrawerContent({
     setBusy("avoid");
     setError("");
     try {
-      const res = await fetch("/api/oure/simulate/avoid", {
+      const res = await fetch("/api/digant/simulate/avoid", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -193,7 +193,7 @@ export default function OureToolsDrawerContent({
     setBusy("sensor");
     setError("");
     try {
-      const res = await fetch("/api/oure/simulate/sensor", {
+      const res = await fetch("/api/digant/simulate/sensor", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -217,7 +217,7 @@ export default function OureToolsDrawerContent({
     setBusy("shatter");
     setError("");
     try {
-      const res = await fetch("/api/oure/simulate/shatter", {
+      const res = await fetch("/api/digant/simulate/shatter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -249,7 +249,7 @@ export default function OureToolsDrawerContent({
         primaryNoradId && secondaryNoradId
           ? `?primary_id=${encodeURIComponent(primaryNoradId)}&secondary_id=${encodeURIComponent(secondaryNoradId)}`
           : "";
-      const res = await fetch(`/api/oure/history${qs}`);
+      const res = await fetch(`/api/digant/history${qs}`);
       if (!res.ok) throw new Error(await readApiError(res));
       const data = await res.json();
       setHistoryItems(data.items ?? []);
@@ -294,7 +294,7 @@ export default function OureToolsDrawerContent({
     try {
       const fd = new FormData();
       fd.append("file", file);
-      const res = await fetch("/api/oure/analyze/cdm", { method: "POST", body: fd });
+      const res = await fetch("/api/digant/analyze/cdm", { method: "POST", body: fd });
       if (!res.ok) throw new Error(await readApiError(res));
       setCdmResult(await res.json());
     } catch (e) {
@@ -317,7 +317,7 @@ export default function OureToolsDrawerContent({
     setBusy("fleet");
     setError("");
     try {
-      const res = await fetch("/api/oure/tasks/screen", {
+      const res = await fetch("/api/digant/tasks/screen", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ primary_id: primaryNoradId, secondary_ids: ids }),
@@ -335,7 +335,7 @@ export default function OureToolsDrawerContent({
 
   const pollJob = useCallback(async (id: string) => {
     try {
-      const res = await fetch(`/api/oure/tasks/${encodeURIComponent(id)}`);
+      const res = await fetch(`/api/digant/tasks/${encodeURIComponent(id)}`);
       if (!res.ok) return;
       const data = await res.json();
       setJobState(data);
@@ -359,8 +359,8 @@ export default function OureToolsDrawerContent({
     setError("");
     try {
       const [wRes, aRes] = await Promise.all([
-        fetch("/api/oure/watchlist"),
-        fetch("/api/oure/alerts"),
+        fetch("/api/digant/watchlist"),
+        fetch("/api/digant/alerts"),
       ]);
       if (wRes.ok) setWatchlist((await wRes.json()).items ?? []);
       if (aRes.ok) setAlerts((await aRes.json()).items ?? []);
@@ -376,7 +376,7 @@ export default function OureToolsDrawerContent({
     if (!watchSatId.trim()) return;
     setError("");
     try {
-      const res = await fetch("/api/oure/watchlist", {
+      const res = await fetch("/api/digant/watchlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ sat_id: watchSatId.trim(), pc_threshold: 1e-4 }),
@@ -396,7 +396,7 @@ export default function OureToolsDrawerContent({
     setBusy("negotiate");
     setError("");
     try {
-      const res = await fetch("/api/oure/negotiate", {
+      const res = await fetch("/api/digant/negotiate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -451,7 +451,7 @@ export default function OureToolsDrawerContent({
           <label className="space-y-1 text-[11px] text-sky-300">
             Primary
             <input
-              list="oure-sat-options"
+              list="digant-sat-options"
               value={primaryNoradId}
               onChange={(e) => onChangePrimary(e.target.value)}
               placeholder="e.g. 25544"
@@ -461,7 +461,7 @@ export default function OureToolsDrawerContent({
           <label className="space-y-1 text-[11px] text-amber-300">
             Secondary
             <input
-              list="oure-sat-options"
+              list="digant-sat-options"
               value={secondaryNoradId}
               onChange={(e) => onChangeSecondary(e.target.value)}
               placeholder="e.g. 00694"
@@ -469,7 +469,7 @@ export default function OureToolsDrawerContent({
             />
           </label>
         </div>
-        <datalist id="oure-sat-options">
+        <datalist id="digant-sat-options">
           {tles.slice(0, 400).map((t) => (
             <option key={t.noradId} value={t.noradId}>
               {t.name}
@@ -538,9 +538,9 @@ export default function OureToolsDrawerContent({
                 disabled={busy !== null || !primaryNoradId || !secondaryNoradId}
                 onClick={() =>
                   downloadBinary(
-                    "/api/oure/report/pdf",
+                    "/api/digant/report/pdf",
                     { primary_id: primaryNoradId, secondary_id: secondaryNoradId },
-                    `oure-report-${primaryNoradId}-${secondaryNoradId}.pdf`
+                    `digant-report-${primaryNoradId}-${secondaryNoradId}.pdf`
                   )
                 }
                 className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-700 bg-slate-950/70 px-2 py-1.5 text-[10px] font-semibold text-slate-200 hover:border-teal-400/50 disabled:opacity-40"
@@ -552,7 +552,7 @@ export default function OureToolsDrawerContent({
                 disabled={busy !== null || !primaryNoradId || !secondaryNoradId}
                 onClick={() =>
                   downloadBinary(
-                    "/api/oure/export/cdm",
+                    "/api/digant/export/cdm",
                     { primary_id: primaryNoradId, secondary_id: secondaryNoradId },
                     `cdm-${primaryNoradId}-${secondaryNoradId}.txt`
                   )
@@ -566,7 +566,7 @@ export default function OureToolsDrawerContent({
                 disabled={busy !== null || !primaryNoradId}
                 onClick={() =>
                   downloadBinary(
-                    "/api/oure/export/oem",
+                    "/api/digant/export/oem",
                     { primary_id: primaryNoradId, hours: 24 },
                     `oem-${primaryNoradId}-24h.txt`
                   )

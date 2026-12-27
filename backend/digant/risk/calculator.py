@@ -8,8 +8,8 @@ from typing import Any
 
 import numpy as np
 
-from oure.core.metrics import MetricsManager
-from oure.core.models import ConjunctionEvent, RiskResult
+from digant.core.metrics import MetricsManager
+from digant.core.models import ConjunctionEvent, RiskResult
 
 from .alert import AlertClassifier
 from .alfano import AlfanoPcCalculator

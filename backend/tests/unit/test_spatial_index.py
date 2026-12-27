@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from oure.conjunction.spatial_index import KDTreeSpatialIndex
+from digant.conjunction.spatial_index import KDTreeSpatialIndex
 
 
 def test_kd_tree_spatial_index():

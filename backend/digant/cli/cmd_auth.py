@@ -3,7 +3,7 @@ import os
 import click
 from redis import ConnectionPool
 
-from oure.api.auth import APIKeyManager
+from digant.api.auth import APIKeyManager
 
 from .main import cli
 from .utils import UI

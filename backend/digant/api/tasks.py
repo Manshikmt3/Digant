@@ -1,24 +1,24 @@
 # MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
-"""OURE Background Tasks (Celery + SQLite local fallback)."""
+"""DIGANT Background Tasks (Celery + SQLite local fallback)."""
 
 import logging
 import os
 from datetime import UTC, datetime
 from typing import Any
 
-from oure.conjunction.assessor import ConjunctionAssessor
-from oure.core.config import settings
-from oure.core.utils import default_covariance, tle_to_initial_state
-from oure.data.cache import CacheManager
-from oure.data.noaa import NOAASolarFluxFetcher
-from oure.data.scheduler import run_scheduled_sync
-from oure.data.spacetrack import SpaceTrackFetcher
-from oure.physics.factory import PropagatorFactory
-from oure.risk.calculator import RiskCalculator
+from digant.conjunction.assessor import ConjunctionAssessor
+from digant.core.config import settings
+from digant.core.utils import default_covariance, tle_to_initial_state
+from digant.data.cache import CacheManager
+from digant.data.noaa import NOAASolarFluxFetcher
+from digant.data.scheduler import run_scheduled_sync
+from digant.data.spacetrack import SpaceTrackFetcher
+from digant.physics.factory import PropagatorFactory
+from digant.risk.calculator import RiskCalculator
 
 from .celery_app import celery_app
 
-logger = logging.getLogger("oure.tasks")
+logger = logging.getLogger("digant.tasks")
 
 
 @celery_app.task(bind=True)  # type: ignore
@@ -29,11 +29,11 @@ def scheduled_sync_task(self: Any, force: bool = False) -> dict[str, Any]:
 
 @celery_app.task(bind=True)  # type: ignore
 def watchlist_screening_task(self: Any) -> None:
-    from oure.monitoring.alerting import AlertDispatcher
-    from oure.monitoring.watchlist import WatchlistMonitor
+    from digant.monitoring.alerting import AlertDispatcher
+    from digant.monitoring.watchlist import WatchlistMonitor
 
     cache = CacheManager()
-    assets_str = os.getenv("OURE_WATCHLIST_ASSETS", settings.watchlist_assets)
+    assets_str = os.getenv("DIGANT_WATCHLIST_ASSETS", settings.watchlist_assets)
     assets = [a.strip() for a in assets_str.split(",") if a.strip()]
     for row in cache.get_watchlist():
         if row["sat_id"] not in assets:

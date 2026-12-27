@@ -6,7 +6,7 @@ import threading
 import time
 import uuid
 
-from oure.core.config import settings
+from digant.core.config import settings
 
 
 class APIKeyManager:

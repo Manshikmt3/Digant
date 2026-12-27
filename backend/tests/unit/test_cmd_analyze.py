@@ -7,9 +7,9 @@ import numpy as np
 import pytest
 from click.testing import CliRunner
 
-from oure.cli.cmd_analyze import validate_norad_id
-from oure.cli.main import cli
-from oure.core.models import RiskResult, TLERecord
+from digant.cli.cmd_analyze import validate_norad_id
+from digant.cli.main import cli
+from digant.core.models import RiskResult, TLERecord
 
 
 @pytest.fixture
@@ -39,9 +39,9 @@ def test_validate_norad_id():
         validate_norad_id(ctx, param, ("123", "456a"))
 
 
-@patch("oure.cli.main.OUREContext")
-@patch("oure.cli.cmd_analyze.ConjunctionAssessor")
-@patch("oure.cli.cmd_analyze.RiskCalculator")
+@patch("digant.cli.main.OUREContext")
+@patch("digant.cli.cmd_analyze.ConjunctionAssessor")
+@patch("digant.cli.cmd_analyze.RiskCalculator")
 def test_analyze_happy_path(
     mock_calc_cls, mock_assessor_cls, mock_ctx_class, runner, tmp_path, sample_tle
 ):
@@ -101,7 +101,7 @@ def test_analyze_happy_path(
     assert output_file.exists()
 
 
-@patch("oure.cli.main.OUREContext")
+@patch("digant.cli.main.OUREContext")
 def test_analyze_no_secondaries(mock_ctx_class, runner):
     result = runner.invoke(
         cli,
@@ -119,7 +119,7 @@ def test_analyze_no_secondaries(mock_ctx_class, runner):
     assert "No secondary satellites specified" in result.output
 
 
-@patch("oure.cli.main.OUREContext")
+@patch("digant.cli.main.OUREContext")
 def test_analyze_bad_json_file(mock_ctx_class, runner, tmp_path):
     sec_file = tmp_path / "sec.json"
     sec_file.write_text("bad json")
@@ -142,7 +142,7 @@ def test_analyze_bad_json_file(mock_ctx_class, runner, tmp_path):
     assert "Failed to read secondaries file" in result.output
 
 
-@patch("oure.cli.main.OUREContext")
+@patch("digant.cli.main.OUREContext")
 def test_analyze_fetch_error(mock_ctx_class, runner):
     mock_ctx = MagicMock()
     mock_ctx_class.return_value = mock_ctx
@@ -166,7 +166,7 @@ def test_analyze_fetch_error(mock_ctx_class, runner):
     assert "Data fetch failed" in result.output
 
 
-@patch("oure.cli.main.OUREContext")
+@patch("digant.cli.main.OUREContext")
 def test_analyze_primary_missing(mock_ctx_class, runner):
     mock_ctx = MagicMock()
     mock_ctx_class.return_value = mock_ctx
@@ -193,8 +193,8 @@ def test_analyze_primary_missing(mock_ctx_class, runner):
     assert "Primary 123 not found" in result.output
 
 
-@patch("oure.cli.main.OUREContext")
-@patch("oure.cli.cmd_analyze.ConjunctionAssessor")
+@patch("digant.cli.main.OUREContext")
+@patch("digant.cli.cmd_analyze.ConjunctionAssessor")
 def test_analyze_secondary_missing(
     mock_assessor_cls, mock_ctx_class, runner, sample_tle
 ):

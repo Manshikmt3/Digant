@@ -1,10 +1,10 @@
 #!/bin/bash
-#SBATCH --job-name=oure-collision-seq
+#SBATCH --job-name=digant-collision-seq
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --time=00:10:00
-#SBATCH --output=oure-collision-seq-%j.out
+#SBATCH --output=digant-collision-seq-%j.out
 
 set -euo pipefail
 

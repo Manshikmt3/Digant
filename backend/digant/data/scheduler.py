@@ -2,7 +2,7 @@
 """
 72-Hour Automatic Update Scheduler & Real High-Risk Screening Service
 =====================================================================
-Checks once per day (configurable via OURE_SYNC_CHECK_INTERVAL_HOURS).
+Checks once per day (configurable via DIGANT_SYNC_CHECK_INTERVAL_HOURS).
 If stored real TLE/solar data is >= 72 hours old (or past `next_update`),
 downloads fresh Space-Track + NOAA data, validates before atomic swap,
 recalculates next-72h close approaches starting from current UTC time,
@@ -21,18 +21,18 @@ from typing import Any
 
 import numpy as np
 
-from oure.conjunction.assessor import ConjunctionAssessor
-from oure.conjunction.spatial_index import KDTreeSpatialIndex
-from oure.core.config import settings
-from oure.core.models import TLERecord
-from oure.core.utils import default_covariance, tle_to_initial_state
-from oure.data.cache import CacheManager
-from oure.data.noaa import NOAASolarFluxFetcher
-from oure.data.spacetrack import SpaceTrackFetcher, seed_from_snapshot_if_empty
-from oure.physics.sgp4_propagator import SGP4Propagator
-from oure.risk.calculator import RiskCalculator
+from digant.conjunction.assessor import ConjunctionAssessor
+from digant.conjunction.spatial_index import KDTreeSpatialIndex
+from digant.core.config import settings
+from digant.core.models import TLERecord
+from digant.core.utils import default_covariance, tle_to_initial_state
+from digant.data.cache import CacheManager
+from digant.data.noaa import NOAASolarFluxFetcher
+from digant.data.spacetrack import SpaceTrackFetcher, seed_from_snapshot_if_empty
+from digant.physics.sgp4_propagator import SGP4Propagator
+from digant.risk.calculator import RiskCalculator
 
-logger = logging.getLogger("oure.scheduler")
+logger = logging.getLogger("digant.scheduler")
 
 # Space-Track-safe retry backoff delays in minutes (never hammers API)
 _RETRY_BACKOFF_MINUTES = [60, 120, 240, 360]
@@ -169,7 +169,7 @@ def compute_real_high_risk_conjunctions(
             continue
         v_rel = float(np.linalg.norm(p_tca.v - s_tca.v))
 
-        from oure.core.models import ConjunctionEvent
+        from digant.core.models import ConjunctionEvent
 
         ev = ConjunctionEvent(
             primary_id=p_tle.sat_id,
@@ -378,7 +378,7 @@ class BackgroundSyncScheduler:
             return
         self._stop_event.clear()
         self._thread = threading.Thread(
-            target=self._run_loop, name="oure-72h-scheduler", daemon=True
+            target=self._run_loop, name="digant-72h-scheduler", daemon=True
         )
         self._thread.start()
         logger.info(

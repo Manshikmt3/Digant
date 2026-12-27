@@ -1,5 +1,5 @@
 """
-OURE CLI - Avoid Command (Interactive Wizard)
+DIGANT CLI - Avoid Command (Interactive Wizard)
 =============================================
 """
 
@@ -9,12 +9,12 @@ import click
 import numpy as np
 from rich.prompt import Confirm, Prompt
 
-from oure.conjunction.tca_finder import TCARefinementEngine
-from oure.core.models import ConjunctionEvent, CovarianceMatrix, StateVector
-from oure.physics.maneuver import Maneuver, ManeuverPropagator
-from oure.physics.numerical import NumericalPropagator
-from oure.risk.calculator import RiskCalculator
-from oure.risk.optimizer import ManeuverOptimizer
+from digant.conjunction.tca_finder import TCARefinementEngine
+from digant.core.models import ConjunctionEvent, CovarianceMatrix, StateVector
+from digant.physics.maneuver import Maneuver, ManeuverPropagator
+from digant.physics.numerical import NumericalPropagator
+from digant.risk.calculator import RiskCalculator
+from digant.risk.optimizer import ManeuverOptimizer
 
 from .main import OUREContext, cli
 from .utils import (
@@ -219,7 +219,7 @@ def avoid(
     """
     Collision avoidance maneuver analysis. If arguments are missing, starts the interactive Wizard.
     """
-    oure_ctx: OUREContext = ctx.obj
+    digant_ctx: OUREContext = ctx.obj
     UI.header("Maneuver Analysis Wizard", "Optimizing collision avoidance trajectories")
 
     if not primary:
@@ -239,9 +239,9 @@ def avoid(
         try:
             records = {
                 r.sat_id: r
-                for r in oure_ctx.tle_fetcher.fetch(sat_ids=[primary, secondary])
+                for r in digant_ctx.tle_fetcher.fetch(sat_ids=[primary, secondary])
             }
-            flux = oure_ctx.flux_fetcher.get_current_f107()
+            flux = digant_ctx.flux_fetcher.get_current_f107()
         except Exception as e:
             UI.error(f"Data ingestion failed: {e}")
             raise click.ClickException("Process terminated due to an error.") from e

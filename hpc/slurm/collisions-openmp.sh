@@ -1,10 +1,10 @@
 #!/bin/bash
-#SBATCH --job-name=oure-collision-omp
+#SBATCH --job-name=digant-collision-omp
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4
 #SBATCH --time=00:10:00
-#SBATCH --output=oure-collision-omp-%j.out
+#SBATCH --output=digant-collision-omp-%j.out
 
 set -euo pipefail
 

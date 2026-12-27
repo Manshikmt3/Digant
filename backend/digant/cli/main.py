@@ -1,5 +1,5 @@
 """
-OURE Command-Line Interface - Main Entry Point
+DIGANT Command-Line Interface - Main Entry Point
 ==============================================
 """
 
@@ -16,7 +16,7 @@ click.rich_click.GROUP_ARGUMENTS_OPTIONS = True
 click.rich_click.STYLE_ERRORS_SUGGESTION = "magenta italic"
 click.rich_click.ERRORS_SUGGESTION = "Try running '--help' for more information."
 click.rich_click.ERRORS_EPILOGUE = (
-    "To find out more, visit https://github.com/h-rishi16/oure"
+    "To find out more, visit https://github.com/h-rishi16/digant"
 )
 click.rich_click.HEADER_TEXT = """[cyan]
   ██████╗ ██╗   ██╗██████╗ ███████╗
@@ -30,10 +30,10 @@ click.rich_click.HEADER_TEXT = """[cyan]
 Satellite Collision Probability Solver for Space Situational Awareness.
 """
 
-from oure.core.logging_config import LogFormat, configure_logging
-from oure.data.cache import CacheManager
-from oure.data.noaa import NOAASolarFluxFetcher
-from oure.data.spacetrack import SpaceTrackFetcher
+from digant.core.logging_config import LogFormat, configure_logging
+from digant.data.cache import CacheManager
+from digant.data.noaa import NOAASolarFluxFetcher
+from digant.data.spacetrack import SpaceTrackFetcher
 
 # setup_logging removed — configure_logging() from logging_config is used instead
 
@@ -48,7 +48,7 @@ class OUREContext:
         db_path: Path | None,
         verbose: bool,
     ):
-        from oure.core.config import settings
+        from digant.core.config import settings
 
         actual_user = st_username or settings.spacetrack_user
         actual_pass = st_password or settings.spacetrack_pass
@@ -78,7 +78,7 @@ class OUREContext:
     "--db-path",
     type=click.Path(),
     default=None,
-    help="Path to SQLite cache database (default: ~/.oure/cache.db)",
+    help="Path to SQLite cache database (default: ~/.digant/cache.db)",
 )
 @click.option(
     "--verbose", "-v", is_flag=True, default=False, help="Enable verbose debug logging."
@@ -86,7 +86,7 @@ class OUREContext:
 @click.option(
     "--log-file", type=click.Path(), default=None, help="Path to write log output."
 )
-@click.version_option(version=_pkg_version("oure"), prog_name="OURE")
+@click.version_option(version=_pkg_version("digant"), prog_name="DIGANT")
 @click.pass_context
 def cli(
     ctx: click.Context,
@@ -101,7 +101,7 @@ def cli(
 
     fmt = (
         LogFormat.CONSOLE
-        if not os.getenv("OURE_LOG_FORMAT") == "json"
+        if not os.getenv("DIGANT_LOG_FORMAT") == "json"
         else LogFormat.JSON
     )
     configure_logging(
@@ -230,6 +230,6 @@ def cmd_slash_help(ctx: click.Context) -> None:
 if __name__ == "__main__":
     import sys
 
-    from oure.cli.main import cli as real_cli
+    from digant.cli.main import cli as real_cli
 
-    sys.exit(real_cli(auto_envvar_prefix="OURE"))
+    sys.exit(real_cli(auto_envvar_prefix="DIGANT"))

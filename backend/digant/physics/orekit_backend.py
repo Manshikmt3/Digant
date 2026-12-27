@@ -4,8 +4,8 @@
 from datetime import datetime
 from typing import Any
 
-from oure.core.models import StateVector, TLERecord
-from oure.physics.base import BasePropagator
+from digant.core.models import StateVector, TLERecord
+from digant.physics.base import BasePropagator
 
 
 class OrekitPropagator(BasePropagator):
@@ -21,7 +21,7 @@ class OrekitPropagator(BasePropagator):
             self._orekit_available = False
             raise ImportError(
                 "The 'orekit' package is not installed. \n\n"
-                "Orekit is an optional high-fidelity backend for OURE.\n"
+                "Orekit is an optional high-fidelity backend for DIGANT.\n"
                 "Install it manually via conda:\n"
                 "    conda install -c conda-forge orekit\n\n"
                 "Or stick to the default native Python HPOP/SGP4 backend."

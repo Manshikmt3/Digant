@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 from click.testing import CliRunner
 
-from oure.cli.main import cli
+from digant.cli.main import cli
 
 
 def test_cli_plot_command(tmp_path):
@@ -28,7 +28,7 @@ def test_cli_plot_command(tmp_path):
 
     out_file = tmp_path / "plot.html"
 
-    with patch("oure.risk.plotter.RiskPlotter.plot_bplane_from_json") as mock_plot:
+    with patch("digant.risk.plotter.RiskPlotter.plot_bplane_from_json") as mock_plot:
         result = runner.invoke(
             cli,
             ["plot", "--results-file", str(results_file), "--output", str(out_file)],

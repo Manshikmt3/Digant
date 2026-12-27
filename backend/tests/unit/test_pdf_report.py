@@ -5,13 +5,13 @@ from pathlib import Path
 
 import numpy as np
 
-from oure.core.models import (
+from digant.core.models import (
     ConjunctionEvent,
     CovarianceMatrix,
     OptimizationResult,
     StateVector,
 )
-from oure.reporting.pdf_report import ConjunctionReportGenerator
+from digant.reporting.pdf_report import ConjunctionReportGenerator
 
 
 def test_pdf_report_generation():

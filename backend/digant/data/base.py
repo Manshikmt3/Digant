@@ -1,6 +1,6 @@
 # MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
 """
-OURE Data Ingestion Layer - Base
+DIGANT Data Ingestion Layer - Base
 ==================================
 Abstract base class for all data fetchers.
 """

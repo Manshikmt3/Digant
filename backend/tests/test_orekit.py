@@ -2,8 +2,8 @@ from datetime import UTC, datetime
 
 import pytest
 
-from oure.core.models import TLERecord
-from oure.physics.factory import PropagatorFactory
+from digant.core.models import TLERecord
+from digant.physics.factory import PropagatorFactory
 
 
 def test_orekit_graceful_fail():

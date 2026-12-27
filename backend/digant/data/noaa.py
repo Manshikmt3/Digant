@@ -1,6 +1,6 @@
 # MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
 """
-OURE Data Ingestion Layer - NOAA Solar Flux Fetcher
+DIGANT Data Ingestion Layer - NOAA Solar Flux Fetcher
 ===================================================
 Caches real F10.7 data and falls back to last saved real data on outage.
 """
@@ -15,13 +15,13 @@ from typing import Any
 
 import httpx
 
-from oure.core.exceptions import DataFetchError
-from oure.core.models import SolarFluxData
+from digant.core.exceptions import DataFetchError
+from digant.core.models import SolarFluxData
 
 from .base import BaseDataFetcher
 from .cache import CacheManager
 
-logger = logging.getLogger("oure.data.noaa")
+logger = logging.getLogger("digant.data.noaa")
 
 
 class NOAASolarFluxFetcher(BaseDataFetcher):
@@ -172,10 +172,11 @@ class NOAASolarFluxFetcher(BaseDataFetcher):
         elif isinstance(data, dict):
             data_dict = data
 
-        if "Flux" not in data_dict:
+        flux_raw = data_dict.get("Flux") if "Flux" in data_dict else data_dict.get("flux")
+        if flux_raw is None:
             raise DataFetchError("NOAA response did not contain a Flux field.")
 
-        ts_str = data_dict.get("TimeStamp")
+        ts_str = data_dict.get("TimeStamp") or data_dict.get("time_tag")
         parsed_date = datetime.now(UTC)
         if isinstance(ts_str, str) and ts_str:
             try:
@@ -200,7 +201,7 @@ class NOAASolarFluxFetcher(BaseDataFetcher):
             except ValueError:
                 pass
 
-        flux_val = float(data_dict["Flux"])
+        flux_val = float(flux_raw)
         flux81_val = float(data_dict.get("Flux81", flux_val))
         ap_val = float(data_dict.get("Ap", 15.0))
 

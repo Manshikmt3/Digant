@@ -8,7 +8,7 @@ from enum import Enum
 
 import numpy as np
 
-from oure.core import constants
+from digant.core import constants
 
 
 class AtmosphereType(Enum):
@@ -55,7 +55,7 @@ class AtmosphericModel:
             res = msise_model(epoch, alt, lat, lon, self.f107a, self.f10_7, self.ap)
             return float(res[0][5] * 1000.0)
         except ImportError:
-            logging.getLogger("oure.physics.atmosphere").debug(
+            logging.getLogger("digant.physics.atmosphere").debug(
                 "nrlmsise00 not installed; using Jacchia exponential model."
             )
             if self.model_type == AtmosphereType.NASA_MSFC_JACCHIA:

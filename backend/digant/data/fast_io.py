@@ -1,6 +1,6 @@
 # MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
 """
-OURE Data Ingestion - High Speed I/O
+DIGANT Data Ingestion - High Speed I/O
 ====================================
 Utilizes Polars for fast DataFrame and Parquet conversions.
 """
@@ -13,9 +13,9 @@ from datetime import UTC
 import numpy as np
 import polars as pl
 
-from oure.core.models import StateVector
+from digant.core.models import StateVector
 
-logger = logging.getLogger("oure.data.fast_io")
+logger = logging.getLogger("digant.data.fast_io")
 
 
 class EphemerisIO:

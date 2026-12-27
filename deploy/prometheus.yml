@@ -2,6 +2,6 @@ global:
   scrape_interval: 15s
 
 scrape_configs:
-  - job_name: 'oure-api'
+  - job_name: 'digant-api'
     static_configs:
       - targets: ['api:8000']

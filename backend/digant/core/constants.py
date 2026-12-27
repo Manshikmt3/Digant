@@ -1,5 +1,5 @@
 # MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
-"""Physical and orbital mechanics constants used throughout OURE."""
+"""Physical and orbital mechanics constants used throughout DIGANT."""
 
 # ── Gravitational ────────────────────────────────────────────────
 

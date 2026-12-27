@@ -3,8 +3,8 @@
 
 from fastapi import Depends, Header, HTTPException
 
-from oure.api.auth import APIKeyManager
-from oure.core.config import settings
+from digant.api.auth import APIKeyManager
+from digant.core.config import settings
 
 _redis_pool = None
 

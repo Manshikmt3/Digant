@@ -1,5 +1,5 @@
 # MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
-# Orbital Uncertainty & Risk Engine (OURE) backend package.
+# Orbital Uncertainty & Risk Engine (DIGANT) backend package.
 
 from pathlib import Path
 

@@ -1,6 +1,6 @@
 # MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
 """
-OURE Data Ingestion Layer - Cache & Persistent State
+DIGANT Data Ingestion Layer - Cache & Persistent State
 ==================================================
 SQLite cache for TLE catalogs, NOAA space weather, sync schedule metadata,
 72h high-risk conjunction results, background jobs, watchlist, and risk history.
@@ -16,16 +16,16 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from oure.core.config import settings
-from oure.core.models import TLERecord
+from digant.core.config import settings
+from digant.core.models import TLERecord
 
-logger = logging.getLogger("oure.data.cache")
+logger = logging.getLogger("digant.data.cache")
 
 
 def _default_db_path() -> Path:
     if settings.db_path:
         return Path(settings.db_path)
-    return Path.home() / ".oure" / "cache.db"
+    return Path.home() / ".digant" / "cache.db"
 
 
 class CacheManager:
@@ -34,7 +34,7 @@ class CacheManager:
     Works offline using the last saved real TLE/solar data when external APIs fail.
     """
 
-    DEFAULT_DB_PATH = Path.home() / ".oure" / "cache.db"
+    DEFAULT_DB_PATH = Path.home() / ".digant" / "cache.db"
 
     def __init__(self, db_path: Path | None = None):
         self.db_path = db_path or _default_db_path()

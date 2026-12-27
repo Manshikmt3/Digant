@@ -8,9 +8,9 @@ from datetime import UTC, datetime, timedelta
 import numpy as np
 from sgp4.api import Satrec, jday
 
-from oure.core import constants
-from oure.core.exceptions import PropagationError
-from oure.core.models import StateVector, TLERecord
+from digant.core import constants
+from digant.core.exceptions import PropagationError
+from digant.core.models import StateVector, TLERecord
 
 from .base import BasePropagator
 from .frames import rv2coe_vectorized

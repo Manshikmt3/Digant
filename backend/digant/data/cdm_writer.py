@@ -7,11 +7,11 @@ from typing import cast
 
 import numpy as np
 
-from oure.core.models import ConjunctionEvent, CovarianceMatrix, StateVector
+from digant.core.models import ConjunctionEvent, CovarianceMatrix, StateVector
 
 
 class CDMWriter:
-    """Generates CCSDS 508.0-B-1 compliant CDM files from OURE results."""
+    """Generates CCSDS 508.0-B-1 compliant CDM files from DIGANT results."""
 
     def _eci_to_rtn_rotation(self, r_eci: np.ndarray, v_eci: np.ndarray) -> np.ndarray:
         r_norm = r_eci / np.linalg.norm(r_eci)
@@ -36,14 +36,14 @@ class CDMWriter:
         pc: float | None = None,
     ) -> str:
         if pc is None:
-            from oure.risk.calculator import RiskCalculator
+            from digant.risk.calculator import RiskCalculator
 
             pc = RiskCalculator().compute_pc(event).pc
 
         lines = [
             "CCSDS_CDM_VERS = 1.0",
             f"CREATION_DATE = {datetime.now(UTC).strftime('%Y-%m-%dT%H:%M:%S')}Z",
-            "ORIGINATOR = OURE",
+            "ORIGINATOR = DIGANT",
             "",
             "META_START",
             "OBJECT = OBJECT1",

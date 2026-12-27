@@ -1,6 +1,6 @@
 # MIT License - Copyright (c) 2026 hrishi (see backend/LICENSE)
 """
-OURE Data Ingestion Layer - CCSDS CDM Parser
+DIGANT Data Ingestion Layer - CCSDS CDM Parser
 ============================================
 """
 
@@ -11,7 +11,7 @@ from typing import Any
 
 import numpy as np
 
-from oure.core.models import ConjunctionEvent, CovarianceMatrix, StateVector
+from digant.core.models import ConjunctionEvent, CovarianceMatrix, StateVector
 
 
 class CDMParser:
@@ -93,7 +93,7 @@ class CDMParser:
                     cov[j, i] = val
 
             if np.all(cov == 0):
-                logging.getLogger("oure.data.cdm_parser").warning(
+                logging.getLogger("digant.data.cdm_parser").warning(
                     f"CDM for {sat_id} has no covariance — using default 1 km sigma. Pc unreliable."
                 )
                 cov = np.diag([1.0, 1.0, 1.0, 1e-6, 1e-6, 1e-6])
