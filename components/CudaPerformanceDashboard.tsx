@@ -198,22 +198,6 @@ export default function CudaPerformanceDashboard() {
         )}
       </div>
 
-      <div className="space-y-3">
-        <h3 className="font-semibold">Upcoming Implementations</h3>
-
-        {data.pending_versions.map((item) => (
-          <div
-            key={item.version}
-            className="flex flex-wrap items-center justify-between rounded-lg border border-white/10 bg-white/5 p-3"
-          >
-            <span>V{item.version}: {item.feature}</span>
-            <span className="text-sm text-amber-400">
-              Pending GPU validation
-            </span>
-          </div>
-        ))}
-      </div>
-
       <p className="text-xs text-slate-400">
         Historical results are from separate Slurm jobs.
         Exact pair agreement does not establish real-world
