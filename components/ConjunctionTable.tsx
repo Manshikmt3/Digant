@@ -1,5 +1,8 @@
 "use client";
 
+import { formatIST } from "@/lib/formatTime";
+
+
 import React, { useMemo, useState } from "react";
 import { AlertCircle, ArrowUp, Satellite, Zap } from "lucide-react";
 import {
@@ -54,7 +57,7 @@ export default function ConjunctionTable({
   const [sortKey, setSortKey] = useState<"distance" | "name" | "risk">("distance");
   const [descending, setDescending] = useState(false);
   const simTimeLabel = simTimestampMs
-    ? new Date(simTimestampMs).toISOString().replace(".000Z", " UTC")
+    ? formatIST(simTimestampMs)
     : null;
   const visibleRows = useMemo(() => {
     const search = query.trim().toLocaleLowerCase();

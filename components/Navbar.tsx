@@ -14,7 +14,7 @@ export default function Navbar({ sidebarOpen, onToggleSidebar }: NavbarProps) {
   useEffect(() => {
     const updateTime = () => {
       const now = new Date();
-      setUtcTime(now.toISOString().slice(11, 19) + " UTC");
+      setUtcTime(now.toLocaleTimeString("en-GB", { timeZone: "Asia/Kolkata", hour12: false }) + " IST");
     };
     updateTime();
     const interval = setInterval(updateTime, 1000);

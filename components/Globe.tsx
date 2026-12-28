@@ -1,4 +1,6 @@
 "use client";
+import { formatIST } from "@/lib/formatTime";
+
 
 import React, { useEffect, useMemo, useRef, useState, Suspense } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
@@ -1260,7 +1262,7 @@ export default function Globe({
             <span className="font-bold text-white">
               {pairTelemetry.distKm !== null ? `${pairTelemetry.distKm.toFixed(3)} km` : "—"}
             </span>
-            {pairTelemetry.simTimeIso ? ` · ${pairTelemetry.simTimeIso}` : ""}
+            {pairTelemetry.simTimeIso ? ` · ${formatIST(pairTelemetry.simTimeIso)}` : ""}
           </div>
         </div>
       )}

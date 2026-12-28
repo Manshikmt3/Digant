@@ -1,5 +1,8 @@
 "use client";
 
+import { formatIST } from "@/lib/formatTime";
+
+
 import React, { useCallback, useEffect, useState } from "react";
 import {
   AlertCircle,
@@ -519,8 +522,8 @@ export default function DigantToolsDrawerContent({
                     <div className="font-bold text-white">{analysis.rel_velocity_km_s.toFixed(2)} km/s</div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-slate-400">TCA (UTC)</div>
-                    <div className="text-[10px] text-slate-200">{new Date(analysis.tca).toISOString().replace(".000Z", "Z")}</div>
+                    <div className="text-[10px] text-slate-400">TCA (IST)</div>
+                    <div className="text-[10px] text-slate-200">{formatIST(analysis.tca)}</div>
                   </div>
                 </div>
                 {analysis.data_is_stale && (

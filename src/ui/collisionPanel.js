@@ -1,4 +1,6 @@
 "use client";
+import { formatIST } from "@/lib/formatTime";
+
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import {
@@ -178,7 +180,7 @@ export default function CollisionPanel({
         mode: runResult.mode,
         workers: mode === "parallel" ? workerCount : 1,
         simTimestampUtc: new Date(snapshotMs).toISOString().replace(".000Z", "Z"),
-        timestamp: new Date().toLocaleTimeString()
+        timestamp: new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Kolkata", hour12: false }) + " IST"
       });
 
       // Highlight closest pair if any
@@ -650,7 +652,7 @@ export default function CollisionPanel({
                     <span className="text-amber-400 font-bold">MED: {lastRunStats.mediumCount}</span>
                     <span className="text-emerald-400 font-bold">LOW: {lastRunStats.lowCount}</span>
                   </div>
-                  <span className="text-slate-400">{lastRunStats.simTimestampUtc}</span>
+                  <span className="text-slate-400">{formatIST(lastRunStats.simTimestampUtc)}</span>
                 </div>
                 <p className="text-[10px] text-slate-400">
                   Invalid positions rejected: {lastRunStats.invalidPositions} · Candidate pairs checked:{" "}
@@ -732,7 +734,7 @@ export default function CollisionPanel({
                 </div>
                 {lastRunStats?.simTimestampUtc && (
                   <div className="text-[10px] text-slate-400 pt-1 border-t border-slate-800">
-                    Snapshot: {lastRunStats.simTimestampUtc} · Current proximity, not a confirmed collision
+                    Snapshot: {formatIST(lastRunStats.simTimestampUtc)} · Current proximity, not a confirmed collision
                     {focusedEvent.predictionAvailable
                       ? ` · Linear relative-motion estimate, ${COLLISION_CONFIG.maxTimeHorizonSec} s horizon`
                       : ""}

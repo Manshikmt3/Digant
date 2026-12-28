@@ -1,5 +1,8 @@
 "use client";
 
+import { formatIST } from "@/lib/formatTime";
+
+
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import {
@@ -650,18 +653,18 @@ export default function RadarPage() {
                   )}
                   {celestrakLastUpdated && (
                     <span className="text-slate-400">
-                      · Last updated: {new Date(celestrakLastUpdated).toISOString().slice(0, 16).replace("T", " ")} UTC
+                      · Last updated: {formatIST(celestrakLastUpdated)}
                     </span>
                   )}
                   {syncStatus?.last_updated && (
                     <span className={syncStatus.is_stale ? "text-amber-300" : "text-slate-400"}>
-                      · Space-Track &amp; NOAA updated: {new Date(syncStatus.last_updated).toISOString().slice(0, 16).replace("T", " ")} UTC
+                      · Space-Track &amp; NOAA updated: {formatIST(syncStatus.last_updated)}
                       {syncStatus.is_stale ? " (stale)" : ""}
                     </span>
                   )}
                   {syncStatus?.next_update && (
                     <span>
-                      · Next update: {new Date(syncStatus.next_update).toISOString().slice(0, 16).replace("T", " ")} UTC
+                      · Next update: {formatIST(syncStatus.next_update)}
                     </span>
                   )}
                 </span>
