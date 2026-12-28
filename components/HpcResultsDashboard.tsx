@@ -909,7 +909,7 @@ export default function HpcResultsDashboard() {
 
         {/* Top Summary KPI Cards */}
         <section
-          className="app-fade-up relative z-20 grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
+          className="app-fade-up relative z-20 grid gap-6 sm:grid-cols-2 xl:grid-cols-3"
           aria-label="Key results"
           style={{ animationDelay: "60ms" }}
         >
@@ -949,16 +949,14 @@ export default function HpcResultsDashboard() {
             importance="Algorithmic complexity reductions often outweigh raw thread count as N grows."
             icon={<BarChart3 className="h-4 w-4" />}
           />
-          {/*
-          <SummaryCard
+          {/* <SummaryCard
             label="Correctness validation"
             value={loading ? "Loading…" : `${allConfigs.length} configs PASS`}
             hint={`${paramConfigs.length} Param Rudra · ${laptopConfigs.length} Laptop CPU`}
             summary="Every benchmarked configuration verified against reference baselines."
             importance="Ensures SGP4 matches satellite.js within 1 meter and parallel screening matches sequential."
             icon={<Check className="h-4 w-4" />}
-          />
-          */}
+          /> */}
         </section>
 
         {/* SECTION 1: Side-by-Side Comparison Matrix */}
