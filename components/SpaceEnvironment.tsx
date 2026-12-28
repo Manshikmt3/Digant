@@ -921,7 +921,6 @@ export default function SpaceEnvironment({
 
   return (
     <>
-      <DeepSpaceCosmos />
       <DeepSpaceStarfield count={5800} />
     </>
   );

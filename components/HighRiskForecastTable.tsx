@@ -50,7 +50,7 @@ export default function HighRiskForecastTable({
               Predicted close approaches (next 72 hours)
             </h2>
             <p className="text-[11px] text-slate-400">
-              Shows future predictions over the next 72 hours. Computed from real TLE data using Foster 2D probability of collision.
+              Shows future predictions over the next 72 hours (250 satellites · up to 250 closest pairs). Computed from real TLE data using Foster 2D probability of collision.
               {computedAt ? ` · Last run: ${new Date(computedAt).toISOString().replace(".000Z", "Z")}` : ""}
             </p>
           </div>
@@ -73,7 +73,7 @@ export default function HighRiskForecastTable({
       ) : items.length === 0 ? (
         <div className="px-4 py-4 text-xs text-slate-400 sm:px-5">
           {loading
-            ? "Loading 72-hour conjunction forecast…"
+            ? "Calculating 72-hour conjunction forecast…"
             : "No high-risk close approaches recorded for the current 72-hour window."}
         </div>
       ) : (

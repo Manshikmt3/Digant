@@ -109,6 +109,7 @@ def compute_real_high_risk_conjunctions(
 
     # Pairwise candidate window detection via KD-Tree at every timestep
     candidate_windows: dict[tuple[int, int], tuple[datetime, datetime]] = {}
+    candidate_min_dist: dict[tuple[int, int], float] = {}
     for t_idx, epoch in enumerate(epochs):
         pts = positions[t_idx]
         valid_mask = np.all(np.isfinite(pts) & (np.abs(pts) < 1e8), axis=1)
@@ -123,11 +124,15 @@ def compute_real_high_risk_conjunctions(
             if i > j:
                 i, j = j, i
             key = (i, j)
+            dist_km = float(np.linalg.norm(positions[t_idx, i] - positions[t_idx, j]))
             if key not in candidate_windows:
                 candidate_windows[key] = (epoch, epoch)
+                candidate_min_dist[key] = dist_km
             else:
                 lo, hi = candidate_windows[key]
                 candidate_windows[key] = (min(lo, epoch), max(hi, epoch))
+                if dist_km < candidate_min_dist[key]:
+                    candidate_min_dist[key] = dist_km
 
     # Refine candidate pairs with exact orbit-aware TCA finder
     assessor = ConjunctionAssessor(
@@ -139,8 +144,12 @@ def compute_real_high_risk_conjunctions(
     tle_last_updated = sync_status.get("last_updated")
 
     results: list[dict[str, Any]] = []
-    # Bound refined pair count to keep worst-case CPU predictable
-    for (i, j), (lo, hi) in list(candidate_windows.items())[:250]:
+    # Rank candidates by closest sampled distance before bounding to 250 pairs
+    ranked_candidates = sorted(
+        candidate_windows.items(),
+        key=lambda item: candidate_min_dist[item[0]],
+    )[:250]
+    for (i, j), (lo, hi) in ranked_candidates:
         p_tle, s_tle = selected[i], selected[j]
         p_prop, s_prop = props[i], props[j]
         p_state, s_state = states[i], states[j]

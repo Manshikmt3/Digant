@@ -159,7 +159,14 @@ export default function RadarPage() {
         }
       });
 
-    const updateTime = () => setUtcTime(`${new Date().toISOString().slice(11, 19)} UTC`);
+    const istFormatter = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true,
+    });
+    const updateTime = () => setUtcTime(`${istFormatter.format(new Date())} IST`);
     updateTime();
     loadOureStatusAndForecast();
     const timer = window.setInterval(updateTime, 1000);
@@ -319,12 +326,12 @@ export default function RadarPage() {
       <main className="mx-auto w-full max-w-[1560px] px-4 py-6 sm:px-6 lg:px-8 space-y-5">
         <section className="app-fade-up flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            {/* <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
               Live orbital monitor
-            </h1>
-            <p className="mt-1 max-w-xl text-sm text-slate-300">
+            </h1> */}
+            {/* <p className="mt-1 max-w-xl text-sm text-slate-300">
               Track active satellites in 3D and screen close approaches.
-            </p>
+            </p> */}
           </div>
 
           <button
