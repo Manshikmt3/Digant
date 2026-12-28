@@ -379,3 +379,15 @@ input[type="range"] {
     transition-duration: 0.001ms !important;
   }
 }
+
+
+/* Native dropdown colours for the dark application theme */
+.app-shell select {
+  color-scheme: dark;
+}
+
+.app-shell select option,
+.app-shell select optgroup {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}

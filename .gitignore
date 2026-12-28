@@ -55,3 +55,14 @@ __pycache__/
 next-env.d.ts
 
 .orbit-cache/
+/hpc/profiling/
+/hpc/results/*.out
+/hpc/results/*.err
+/header_test_*.out
+*.nsys-rep
+*.ncu-rep
+*.sqlite
+*.qdstrm
+__pycache__/
+
+/.orbit-cache/

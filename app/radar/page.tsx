@@ -59,7 +59,7 @@ export default function RadarPage() {
   const [simulationStartMs, setSimulationStartMs] = useState<number | null>(null);
   const [satelliteCount, setSatelliteCount] = useState(1000);
   const [workerCount, setWorkerCount] = useState(4);
-  const [simSpeed, setSimSpeed] = useState(5);
+  const [simSpeed, setSimSpeed] = useState(1);
   const [thresholdKm, setThresholdKm] = useState(50);
   const [riskThresholds, setRiskThresholds] = useState<RiskThresholds>(
     DEFAULT_RISK_THRESHOLDS
