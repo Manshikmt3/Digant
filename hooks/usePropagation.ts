@@ -200,7 +200,11 @@ export function usePropagation(
       lastTimestamp = currentTimestamp;
 
       // Advance simulation time by real delta * speed multiplier
-      simTimeRef.current += deltaMs * speedRef.current;
+      if (speedRef.current === 1) {
+        simTimeRef.current = Date.now();
+      } else {
+        simTimeRef.current += deltaMs * speedRef.current;
+      }
 
       // Back-pressure: only launch next tick if all workers from previous tick completed
       if (pendingWorkers <= 0) {

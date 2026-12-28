@@ -1,4 +1,6 @@
 "use client";
+import { formatIST } from "@/lib/formatTime";
+
 
 import React, { useEffect, useMemo, useRef, useState, Suspense } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
@@ -1176,7 +1178,7 @@ export default function Globe({
       {/* ── Top-Left Frame HUD Badge ── */}
       <div className="absolute top-3 left-3 flex items-center gap-2 rounded-md border border-slate-700/60 bg-slate-950/85 px-2.5 py-1 text-[11px] font-mono text-sky-300 backdrop-blur-md pointer-events-none select-none shadow-lg">
         <span className="h-1.5 w-1.5 rounded-full bg-teal-400 animate-pulse" />
-        LIVE 3D ORBITAL VIEW
+        3D ORBITAL VIEW
       </div>
 
       {/* ── Bottom-Right Scale/Interaction HUD ── */}
@@ -1260,7 +1262,7 @@ export default function Globe({
             <span className="font-bold text-white">
               {pairTelemetry.distKm !== null ? `${pairTelemetry.distKm.toFixed(3)} km` : "—"}
             </span>
-            {pairTelemetry.simTimeIso ? ` · ${pairTelemetry.simTimeIso}` : ""}
+            {pairTelemetry.simTimeIso ? ` · ${formatIST(pairTelemetry.simTimeIso)}` : ""}
           </div>
         </div>
       )}

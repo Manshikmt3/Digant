@@ -1,5 +1,8 @@
 "use client";
 
+import { formatIST } from "@/lib/formatTime";
+
+
 import React from "react";
 import { AlertCircle, RefreshCw } from "lucide-react";
 import { formatProbability } from "@/lib/catalogFilters";
@@ -51,7 +54,7 @@ export default function HighRiskForecastTable({
             </h2>
             <p className="text-[11px] text-slate-400">
               Shows future predictions over the next 72 hours (250 satellites · up to 250 closest pairs). Computed from real TLE data using Foster 2D probability of collision.
-              {computedAt ? ` · Last run: ${new Date(computedAt).toISOString().replace(".000Z", "Z")}` : ""}
+              {computedAt ? ` · Last run: ${formatIST(computedAt)}` : ""}
             </p>
           </div>
         </div>
@@ -85,7 +88,7 @@ export default function HighRiskForecastTable({
                 <th className="px-4 py-2.5">Secondary</th>
                 <th className="px-4 py-2.5 text-right">Miss (km)</th>
                 <th className="px-4 py-2.5 text-right">Pc</th>
-                <th className="px-4 py-2.5 text-right">TCA (UTC)</th>
+                <th className="px-4 py-2.5 text-right">TCA (IST)</th>
                 <th className="px-4 py-2.5 text-center">Alert</th>
               </tr>
             </thead>
@@ -109,7 +112,7 @@ export default function HighRiskForecastTable({
                     {row.pc.toExponential(2)}
                   </td>
                   <td className="px-4 py-2.5 text-right font-mono text-[11px] text-slate-300">
-                    {new Date(row.tca).toISOString().slice(0, 16).replace("T", " ")}Z
+                    {formatIST(row.tca)}
                   </td>
                   <td className="px-4 py-2.5 text-center">
                     <span className={`inline-flex rounded-full border px-2 py-0.5 text-[10px] font-semibold ${badgeClass(row.warning_level)}`}>

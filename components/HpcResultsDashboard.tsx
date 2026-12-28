@@ -14,6 +14,9 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import AppHeader from "@/components/AppHeader";
+import ParamRudraDashboard from "@/components/ParamRudraDashboard";
+import CudaPerformanceDashboard from "@/components/CudaPerformanceDashboard";
+
 
 type DatasetSource = "param" | "laptop";
 
@@ -523,6 +526,9 @@ function LineChart({
 }
 
 export default function HpcResultsDashboard() {
+  const [activeTab, setActiveTab] =
+    useState<"cpu" | "cuda" | "param">("cpu");
+
   const [paramRows, setParamRows] = useState<BenchmarkRow[]>([]);
   const [laptopRows, setLaptopRows] = useState<BenchmarkRow[]>([]);
   const [loadError, setLoadError] = useState("");
@@ -833,6 +839,34 @@ export default function HpcResultsDashboard() {
     <div className="app-shell">
       <AppHeader active="hpc" />
       <main className="mx-auto w-full max-w-[1560px] space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+
+        <nav
+          aria-label="HPC analytics sections"
+          className="flex flex-wrap gap-2 rounded-xl border border-white/10 bg-slate-900/60 p-2"
+        >
+          {([
+            ["cpu", "CPU / OpenMP"],
+            ["cuda", "CUDA GPU"],
+            ["param", "Hybrid HPC"],
+          ] as const).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={activeTab === key}
+              onClick={() => setActiveTab(key)}
+              className={`rounded-lg px-4 py-3 text-sm font-semibold transition-colors ${
+                activeTab === key
+                  ? "bg-teal-600 text-white"
+                  : "text-slate-300 hover:bg-white/10"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
+
+        {activeTab === "cpu" && (
+          <>
         {/* Page Header */}
         <section className="app-fade-up flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -1515,6 +1549,20 @@ export default function HpcResultsDashboard() {
             </div>
           )}
         </section>
+          </>
+        )}
+
+        {activeTab === "cuda" && (
+          <div className="text-slate-100">
+            <CudaPerformanceDashboard />
+          </div>
+        )}
+
+        {activeTab === "param" && (
+          <div className="text-slate-100">
+            <ParamRudraDashboard />
+          </div>
+        )}
       </main>
     </div>
   );
