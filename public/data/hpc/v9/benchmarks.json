@@ -1,0 +1,1 @@
+[{"job_id":196277,"mpi_ranks":1,"omp_threads":4,"mode":"FULL","compute_seconds":63.7956,"workflow_seconds":64.738,"speedup":1.0,"reduction_pct":0.0},{"job_id":196275,"mpi_ranks":2,"omp_threads":2,"mode":"FULL","compute_seconds":38.9838,"workflow_seconds":39.959,"speedup":1.6364643775106582,"reduction_pct":38.89265090382409}]

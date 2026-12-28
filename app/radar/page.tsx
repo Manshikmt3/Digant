@@ -119,7 +119,7 @@ export default function RadarPage() {
           return r.json();
         }),
     ])
-      .then(([statusData, forecastData]) => {
+      .then(([, statusData, forecastData]) => {
         if (statusData) setSyncStatus(statusData);
         setForecastItems(forecastData.items ?? []);
         setForecastComputedAt(forecastData.computed_at ?? null);
@@ -140,7 +140,7 @@ export default function RadarPage() {
   useEffect(() => {
     let active = true;
     setSimulationStartMs(Date.now());
-    fetch("/data/active.txt", { cache: "no-store" })
+    fetch("/api/orbits", { cache: "no-store" })
       .then((response) => {
         if (!response.ok) {
           throw new Error(`TLE catalog request failed (${response.status})`);
